@@ -109,7 +109,7 @@ Use this skill to build your own web app on Fulcra. Your agent plans the app aro
 
 The app grows through small milestones, each generated and then checked against the live app before it counts as done. Plans, decisions, and history live in a Fulcra workspace so work can resume later, and an owner-only dashboard in the app shows each milestone's results.
 
-**Contains:** `SKILL.md`, `references/` (harness control flow, dashboard setup, deploy, workspace layout, and Svelte/React dashboard components)
+**Contains:** `SKILL.md`, `references/` (harness control flow, dashboard setup, deploy, webhooks, workspace layout, and Svelte/React dashboard components)
 
 ---
 

@@ -23,4 +23,5 @@ This directory contains reference implementations and documentation for the buil
 - **`harness-dashboard-setup.md`** - M1 dashboard implementation and required handoff checks
 - **`deploy.md`** - Deploy projects on a Fulcra domain, the deploy command, and the Vercel account fallback
 - **`discoverability.md`** - Confirm search discoverability, implement opt-out, and verify the deployed policy
+- **`webhooks.md`** - Plan, receive and evaluate Fulcra webhooks for background work
 - **`workspace.md`** - Workspace structure and patterns
