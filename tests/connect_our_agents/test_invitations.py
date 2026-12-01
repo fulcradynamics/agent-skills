@@ -39,7 +39,7 @@ class InvitationInstructions(unittest.TestCase):
         self.assertIn("not require the legacy", self.invite)
         self.assertIn("create_agent_invitation", self.mcp)
         plugin = "https://chatgpt.com/plugins/plugin_asdk_app_6ae0f7e4ac808191894e18940ed9d37e"
-        self.assertIn(f"or add the Fulcra plugin in [ChatGPT]({plugin}) or [Hermes](", self.main)
+        self.assertIn(f"or add the Fulcra plugin in [ChatGPT]({plugin}) or [Hermes](https://hermes-agent.nousresearch.com/marketplace/fulcra).", self.main)
         self.assertIn(f"or add the Fulcra plugin in ChatGPT ({plugin}) or Hermes.", self.invite)
 
     def test_matching_history_starts_at_outbox_creation(self):
