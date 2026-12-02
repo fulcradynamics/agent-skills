@@ -67,6 +67,7 @@ Based on the user's idea, map it to Fulcra's capabilities to implement and enhan
 - **Data persistence** — Store user history, progress, preferences via annotations
 - **Multi-user interaction** — Leaderboards, sharing, social features across users
 - **File storage** — User-uploaded content
+- **Webhooks** — React to newly recorded data in the background, e.g. process each new record into a file. If the idea needs this, plan it with [webhooks.md](references/webhooks.md)
 
 Present a concise overall plan that includes the core idea including Fulcra-enabled enhancements. Include a Harness section: M1 establishes a verified baseline and populated owner dashboard, and later milestones build features through generation and evaluation. Record the retry/timeout configuration from the control-flow reference.
 
