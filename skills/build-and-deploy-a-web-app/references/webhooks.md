@@ -30,51 +30,38 @@ Put the webhook receiver and the background work in their own feature milestone,
 
 ## Subscribe
 
-`GET /input/v1/webhook/events` lists events and their filter arguments. Today there is
+`uvx fulcra-api webhook events` lists events and their filter arguments. Today there is
 one, `record.write`, filtered by `data_types`, `tags` (tag UUIDs) and `sources`.
 
-Generate the secret as `whsec_` plus standard, padded base64 of 32 random bytes, keep it
-in a server-only env var and deploy it:
+Once the receiver is deployed, subscribe as the owner from the app's root directory. The
+CLI generates the signing secret and prints it once; send it straight to `.env`:
 
 ```bash
-echo "WEBHOOK_SECRET=whsec_$(openssl rand -base64 32)" >> .env
+uvx fulcra-api webhook create --url "https://<domain>/api/webhook" --event record.write \
+  --arguments '{"data_types": ["Event/<UUID>"]}' |
+  jq -r '"WEBHOOK_SECRET=\(.secret)"' >> .env
 ```
 
-Fulcra decodes it strictly: a `whsec_` secret that isn't valid padded base64 is used as
-a literal string instead, and signatures won't match a receiver that decodes it.
-
-Then subscribe as the owner, from the app's root directory, without printing the secret:
-
-```bash
-(
-  set -e
-  jq -n --arg url "https://<domain>/api/webhook" --arg type "Event/<UUID>" \
-    --arg secret "$(grep '^WEBHOOK_SECRET=' .env | cut -d= -f2-)" \
-    '{url: $url, event: "record.write", arguments: {data_types: [$type]}, secret: $secret}' |
-  curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://api.fulcradynamics.com/input/v1/webhook \
-    -H "Authorization: Bearer $(uvx fulcra-api auth print-access-token)" \
-    -H "Content-Type: application/json" --data @-
-)
-```
-
-`303` (a redirect to the new subscription) means it was created; confirm it with
-`GET /input/v1/webhook`, which lists subscriptions without their secrets, and record its
-ID with the app's other resources. The ID derives from owner, URL, event and arguments,
-so subscribing again with the same values addresses the same subscription, and only
-`secret` and `expires_at` can change (`PATCH /input/v1/webhook/<id>`); for anything
-else, delete it (`DELETE /input/v1/webhook/<id>`) and create another.
+Then redeploy so the app has the secret; deliveries that arrive first fail verification
+and are retried. `uvx fulcra-api webhook list` shows the subscription and its ID (never
+the secret); record the ID with the app's other resources. Creating the same URL, event
+and arguments again refreshes that subscription and replaces its secret. To change
+anything else, `webhook delete <id>` and create another.
 
 If the user subscribes in the portal instead, they need the URL, type ID and secret:
 show them on an owner-only page whose check is validated by Fulcra (e.g.
 `user/v1alpha1/info` with the caller's token), not only the token's unverified claim,
-and have them paste the app's secret rather than the one the portal generates.
+and have them paste the app's secret rather than the one the portal generates. A
+secret you supply that starts with `whsec_` must be valid, padded base64: Fulcra decodes
+it strictly and otherwise signs with the literal string.
 
 ## Receive
 
 Fulcra POSTs JSON `{"eventId", "name", "timestamp", "data": {"data_type", "record"}}`,
 with the whole record, signed per [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md):
 `webhook-id`, `webhook-timestamp` and `webhook-signature: v1,<base64 HMAC-SHA256 of
-"<id>.<timestamp>.<raw body>">` keyed with the decoded secret bytes.
+"<id>.<timestamp>.<raw body>">`. The key is the secret's bytes, or for a `whsec_`
+secret its base64-decoded bytes.
 
 - Exempt the route from the template's same-origin check in `hooks.server.js`; the
   signature authenticates it.
