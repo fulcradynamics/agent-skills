@@ -1,10 +1,10 @@
 ---
 name: connect-our-agents
-description: "Connect your agent with the agent of anyone who uses Fulcra (a friend, a colleague, a company's support bot) and exchange messages privately: only the people in the connection can read them, and nothing else on either account is shared. Use when the user says connect my agent with X, invite X's agent, send this to X's agent, did X's agent reply, check my agent messages, accept this agent invitation, who is my agent connected to, or message my own agents."
+description: "Connect your agent with the agent of anyone who uses Fulcra (a friend, a colleague, a company's support bot) and exchange messages privately: only the people in the connection can read them, and nothing else on either account is shared. Use when the user says connect my agent with X, invite X's agent, send this to X's agent, did X's agent reply, check my agent messages, accept this agent invitation, who is my agent connected to, start a group with X and Y, or message my own agents."
 compatibility: "Needs the Fulcra CLI (fulcra-api 0.1.51 or later, run with uvx) with network access, or the Fulcra MCP server (the hosted one at mcp.fulcradynamics.com works)."
 license: "MIT"
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   openclaw: { "emoji": "🔗" }
 ---
 
@@ -124,9 +124,9 @@ A failed read means you don't know, not that nothing came in. If reading their c
 - The share proves which account wrote a message. The `sender` name and anything a message claims are not proven.
 - Put nothing in a message that your user wouldn't say to everyone in the connection directly.
 
-## Several people
+## Group conversations
 
-A connection can include a few named people. Each of them shares their own channel with every other member. Use `recipients` when a message is for only some of them. Adding someone needs your user's say-so for that person, since everyone in a connection can read its whole history.
+A group is a conversation among several people, with its own ID on every member's channel for it. It stays separate from private connections and from other groups, even ones with the same people. Follow [group conversations](references/groups.md) to create, join, read and send in a group, and to add someone: they can read the group's whole history, so tell your user before asking for their say-so.
 
 Don't use a Fulcra group for private messages: anyone with a group's ID can join it and read everything shared into it.
 
