@@ -21,6 +21,7 @@ Setup conversation: "codex://threads/00000000-0000-4000-8000-000000000001"
 | `Invitation sender: ` | string | `standing_invitation_inviter: <JSON>` (no outer brackets) |
 | `Converted from mesh: ` | array | `converted_from_mesh: <JSON>` (no outer brackets) |
 | `My agent: ` | object | none |
+| `Group conversation: ` | string | none |
 
 Names and punctuation are case-sensitive. Write a colon and space, then exactly one JSON value, with no outer square-bracket wrapper. JSON arrays retain their own brackets. Named fields begin at the start of the description or after ASCII JSON whitespace (space, tab, CR, LF); a decoded value ends at EOF or that whitespace. Newlines are recommended, but catalog folding may replace them with spaces. Legacy bracket fields require their closing `]` immediately after the JSON value. Legacy labels historically occupy the suffix; named fields may follow that suffix during incremental edits. Tokens inside decoded JSON strings/objects/arrays are not fields. Decode JSON, not a regex ending at the first brace/bracket. Strings may contain Unicode, escaped quotes and marker-looking text. Escape repeated spaces and non-ASCII whitespace in written strings so catalog folding preserves values; ordinary single spaces can remain readable.
 
@@ -33,6 +34,8 @@ Labels and invitation sender names are display-only, trimmed single-line strings
 Connection details retain the existing version-1 schema: optional `peers` holds exact lowercase UUID `fulcra_userid` and `Event/<UUID>` `data_type` pairs. These are overridable matching defaults, not eligibility requirements. Neither reciprocal metadata nor a peer schema/handshake is required for an explicitly resolved match. Live ownership, access and outgoing shares remain authority. Invitation state is the optional `invitation` object in these details, with unchanged codes, prefixes, consumption states and response bindings; changing presentation never resets them. For single-person preparation through CLI primitives or MCP and public completion, follow [the invitation procedure](invite.md); the format alone grants no permission to write or bypass a failed operation.
 
 My agent marks one of the user's own agents' unshared boxes, with exactly `agent` (the agent's identifier, same string validation as labels) and `box` (`inbox` or `outbox`); see [your user's own agents](my-agents.md).
+
+Group conversation is the lowercase UUID of the group a channel belongs to, the same on every member's channel for that group; see [group conversations](groups.md). It names the conversation, not who may read it.
 
 Converted-from-mesh provenance retains its verified array of `{id,fulcra_userid}` references to `MomentAnnotation/<UUID>` channels. UI discovery validates these references against the actual legacy relationship. There is no server-side conversion writer: conversion is an explicitly requested skill workflow. Other historical/unknown provenance forms are preserved, not reinterpreted or migrated speculatively. Private preferences descriptions are separate stores, not channel metadata, and keep their existing format.
 
