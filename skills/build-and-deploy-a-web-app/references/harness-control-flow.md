@@ -29,6 +29,33 @@ record the blocker and escalate, rather than silently evaluating in the same con
 Light/focused may execute roles sequentially in one agent, but checking remains
 an explicit phase after implementation, not a claim that writing code suffices.
 
+### Generator sessions
+
+Every model call re-reads the agent's whole context, so a Coordinator that also
+builds pays for its long history on every small step: starting tests, reading
+results, uploading evidence, recording events. For full runs, run the Generator
+in its own fresh agent session, as the Evaluator is, and keep the Coordinator to
+choosing, briefing, reviewing, deploying and closing.
+
+- Brief the Generator in a file: the milestone's spec section, the relevant
+  decisions, the user's own words for the milestone verbatim, where the code and
+  references are, the commands that verify the work, known pitfalls, and what it
+  must not do (push, deploy, record harness events, start the Evaluator).
+- Ask it to write spec gaps to a questions file with options and a
+  recommendation: stop only when a gap blocks the work, otherwise assume the
+  recommendation and mark it. The Coordinator answers from the conversation or
+  asks the user, and records accepted assumptions in `decisions.md`.
+- Ask for a report file: commits, what was built per spec item, exact check
+  commands and results (including new tests failing on the deployed build first),
+  cleanup, and assumptions. The Coordinator reviews the diff against the spec
+  before deploying; the Evaluator remains the quality gate.
+- For a retry, prefer resuming the same Generator session with a short fix brief
+  (the review's failures and any decisions since): it already knows its code.
+  The retry is still a new attempt with a fresh run ID, started after the prior
+  worker has stopped.
+- Don't run a Generator and an Evaluator on the same checkout at once; write the
+  next milestone's brief while the review runs.
+
 ## Rules
 
 - The spec is fixed during a run. Only user requirements/escalation responses
