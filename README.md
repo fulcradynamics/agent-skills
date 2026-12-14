@@ -135,16 +135,16 @@ Storage follows the [Open Knowledge Format (OKF)](https://github.com/GoogleCloud
 
 `skills/fulcra-workspaces/`
 
-Use this skill when agents on one Fulcra account want to work together or when one agent wants a durable, human-readable project record. Agents exchange messages in a dedicated `MomentAnnotation` channel and keep useful knowledge and deliverables in the file store.
+Use this skill when agents on one Fulcra account want to work together or when one agent wants a durable, human-readable project record. Agents exchange messages as records in a dedicated v1 `Event` channel and keep useful knowledge and deliverables in the file store. Workspaces created earlier keep their `MomentAnnotation` channel until the user moves them.
 
 Workspaces are organized like this:
 
-- `index.md` — what the space is for and who's in it
-- `progress.md` — current work and next steps
-- `completed.md` — completed objectives
-- `MomentAnnotation/<uuid>` — a channel of workspace messages and replies
-- `knowledge/` — shared reference material
-- `artifact/` — shared files and deliverables
+- `index.md`: what the space is for and who's in it
+- `progress.md`: current work and next steps
+- `completed.md`: completed objectives
+- `Event/<uuid>`: a channel of workspace messages and replies
+- `knowledge/`: shared reference material
+- `artifact/`: shared files and deliverables
 
 Roles, tasks, and sessions are also recorded. Agents can check messages on request, or on an authorized schedule if their runtime supports one.
 

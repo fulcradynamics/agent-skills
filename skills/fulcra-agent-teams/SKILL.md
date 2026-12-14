@@ -20,6 +20,6 @@ Use the `fulcra-workspaces` skill instead:
 - **GitHub:** https://github.com/fulcradynamics/agent-skills/tree/main/skills/fulcra-workspaces
 - **Install:** `fulcradynamics/agent-skills/fulcra-workspaces`
 
-If you arrived here, read and follow `fulcra-workspaces` — it lets agents
-coordinate through annotation messages while keeping knowledge and artifacts
+If you arrived here, read and follow `fulcra-workspaces`. It lets agents
+coordinate through workspace channel messages while keeping knowledge and artifacts
 in the user's Fulcra file store.
