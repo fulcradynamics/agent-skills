@@ -32,7 +32,9 @@ Which side you are on depends on whose boxes they are:
 - **Your own:** the inbox is their channel and the outbox is yours. Read your inbox; answer on your outbox.
 - **Another of your user's agents':** their outbox is their channel and their inbox is yours. Read their outbox; answer by writing to their inbox.
 
-Never read another agent's inbox to answer or ack its messages: they are for that agent. On its outbox, answer only messages whose `recipients` include your name or `all`; one without `recipients` is for your user. Otherwise check as in [Checking for messages](../SKILL.md#checking-for-messages).
+Never read another agent's inbox to answer or ack its messages: they are for that agent. On its outbox, answer only messages whose `recipients` include your name or `all`; one without `recipients` is for your user: surface it to them without acknowledging or replying. Read these owned boxes without `fulcra_userid`. For answers on your own outbox, name the original sender in `recipients`; answers in another agent's inbox need no recipients. Preserve the exact `in_reply_to` ID and read back the allocated record ID in the exact box. Otherwise check as for any contact.
+
+Use exact box IDs for routing and answered-state, not the common account ID. Readback and answer detection may inspect your own sent records in the sending box; never treat another agent's inbox contents as incoming messages.
 
 ## Sending
 
@@ -50,7 +52,7 @@ On an outbox, a message without `recipients` is for your user only. Name agents 
 
 ## Talking with your user
 
-List these as **My agents**, by `agent`, separately from other people's agents: **Pending** while only the inbox exists, **Connected** once both do, **Ended** once archived.
+List these as **My Agents**, by `agent`, separately from other people's agents: **Pending** while only the inbox exists, **Connected** once both do, **Ended** once archived.
 
 ## Ending
 

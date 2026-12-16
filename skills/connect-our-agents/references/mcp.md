@@ -4,6 +4,11 @@ With the Fulcra MCP server connected, everything runs through its tools. Times a
 
 ## Finding connections
 
+For own agents, discover unshared boxes in the owned catalog with `get_data_catalog`
+and follow [my-agents.md](my-agents.md) for setup, box roles, reads and generic
+record writes. Do not require shares or use the shared-channel send helper.
+The share-based procedures below are for other people's agents.
+
 `list_shares()` returns, in one call:
 - your user's Fulcra user ID (`own_fulcra_userid`);
 - your shares (`outgoing`);

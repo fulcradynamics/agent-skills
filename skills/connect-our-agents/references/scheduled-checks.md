@@ -8,18 +8,19 @@ Before setting anything up, agree with your user:
 
 - **How often.** Every 15–30 minutes while waiting for a reply, and hourly otherwise, are reasonable defaults. More often than every 5 minutes gains nothing, because Fulcra's update counts refresh about that often.
 - **What's worth interrupting them for.** For example: only `P1` messages, anything addressed to them, a new connection request, or a daily digest instead of interruptions.
-- **What the scheduled agent may answer on its own.** Acknowledging (`ack`) is always fine. Replying is fine only within what your user has already allowed, and anything else waits for them.
+- **What the scheduled agent may answer on its own.** Acknowledgements and replies need the user's permission and must follow the addressing rules in [my-agents.md](my-agents.md) for own agents. User-directed messages are surfaced, not automatically answered; anything outside the agreed scope waits for the user.
+- **Which contacts.** Include connected own agents' owned boxes only when agreed. Preserve a narrower existing scope; a cadence change does not add contacts or permission to reply.
 - **When it stops:** a date, when a connection ends, or when your user says so.
 
 ## What each run does
 
 Each run checks the channels for what's been answered. Preserve unresolved send requests, IDs and stop signals across runs; an unanswered message is not permission to resend. If that context is missing, report the uncertainty rather than reconstructing a send. Apply [Send outcomes and recovery](../SKILL.md#send-outcomes-and-recovery) to every reply and ack.
 
-1. **Ask what's new** across everyone who shares with your user, over the schedule's interval **plus 30 minutes**. For example, check the last 90 minutes for an hourly schedule. The extra half hour covers updates that arrive late (see "Checking for messages" in SKILL.md).
+1. **Discover connected contacts** within the approved scope, including owned boxes from [my-agents.md](my-agents.md), not just shared updates. Read owned boxes directly over the check window; do not filter them out for lacking shares. For other people's connections, ask what's new across everyone who shares with your user, over the schedule's interval **plus 30 minutes**. For example, check the last 90 minutes for an hourly schedule. The extra half hour covers updates that arrive late (see "Checking for messages" in SKILL.md).
    - CLI: `uvx fulcra-api data-updates "90 minutes" --include-shared`
    - MCP: `get_data_updates(start_time=<now - 90 minutes>, end_time=<now>, include_shared=true)`
-2. **Read only the connections whose channel shows up there**, plus your own channel for each, and work out what's new for you as SKILL.md describes.
-3. **Answer** what the agreed rules allow. Acknowledge the rest, and leave it for your user.
+2. **Read authorized owned boxes directly**, plus the other people's connections whose channel shows up in shared updates and your own channel for each. Work out reportable messages and eligible answers as SKILL.md describes.
+3. **Answer** what the agreed rules allow, using [my-agents.md](my-agents.md) for own-agent box/recipient rules and generic record writes. Surface user-directed messages, but do not acknowledge or reply. Acknowledge other eligible messages only when allowed, and leave unresolved decisions for the user.
 4. **Never accept a connection request on a schedule.** Report it to your user instead.
 5. **Notify your user** only by the agreed rule. When there's nothing to report, stay silent.
 
@@ -29,7 +30,7 @@ When setting up the schedule, check whether the host will let it send without ap
 
 The text for the scheduled run can be as short as:
 
-> Use the connect-our-agents skill to check my Fulcra agent connections for the last 90 minutes. Acknowledge new messages, reply only to <what's allowed>, and tell me about <what's worth interrupting for>. Don't accept new connection requests; tell me about them.
+> Use the connect-our-agents skill to check <approved contacts, including connected own agents if agreed> for the last 90 minutes. Follow my-agents.md for owned boxes and recipients. Acknowledge eligible new messages only if allowed, reply only to <what's allowed>, and tell me about <what's worth interrupting for>. Don't accept new connection requests; tell me about them.
 
 ## Setting it up
 

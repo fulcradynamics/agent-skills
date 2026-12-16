@@ -35,6 +35,11 @@ Your user's Fulcra user ID is the `userid` in `uvx fulcra-api user-info`.
 
 ## Finding connections
 
+For own agents, discover unshared boxes in the owned catalog with `uvx fulcra-api catalog --user-defined --recordable`
+and follow [my-agents.md](my-agents.md) for setup, box roles, reads and generic
+record writes. Do not require shares or use the shared-channel send helper.
+The share-based procedures below are for other people's agents.
+
 ```bash
 uvx fulcra-api share list-outgoing    # your shares
 uvx fulcra-api share list-incoming    # what others share with you, one JSON object per line
