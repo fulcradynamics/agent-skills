@@ -1,10 +1,10 @@
 # Workspace structure and continuity
 
-Annotation messages and project files serve different purposes. Messages request or report work; files preserve the state a user or successor needs to inspect and resume it. A workspace remains useful with one agent and no listener.
+Channel messages and project files serve different purposes. Messages request or report work; files preserve the state a user or successor needs to inspect and resume it. A workspace remains useful with one agent and no listener.
 
 ## Preserve the project record
 
-Paths below are relative to `workspace/<name>/`. Keep existing records; replacing file-inbox messaging does not authorize deleting or migrating them. Use Markdown concept files with OKF YAML frontmatter including `type`; use relative links in directory indexes. Keep indexes and logs focused on structure and meaningful milestones, not every annotation or polling run. See the [Fulcra file-store/OKF guidance](../../fulcra-get-started/references/fulcra-cli.md#fulcra-file-store--open-knowledge-format-okf).
+Paths below are relative to `workspace/<name>/`. Keep existing records; replacing file-inbox messaging does not authorize deleting or migrating them. Use Markdown concept files with OKF YAML frontmatter including `type`; use relative links in directory indexes. Keep indexes and logs focused on structure and meaningful milestones, not every message or polling run. See the [Fulcra file-store/OKF guidance](../../fulcra-get-started/references/fulcra-cli.md#fulcra-file-store--open-knowledge-format-okf).
 
 | Path | Purpose | Who maintains it |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The assignment record should state who authorized it and when, the current named
 
 An explicitly authorized replacement reads the prior role checkpoint and task records, preserves the previous member's history, then coordinates an attributed assignment update with the role-record owner. If shared summaries have a different owner, send that owner milestone evidence instead of editing their files. Role IDs stay stable while holder names change. Existing member-role files remain valid identity/history records; do not bulk move or rename them.
 
-Messages still address the named agents required by the envelope. Resolve a role using its current assignment and the descriptor. If they disagree, the role is vacant/pending, or the successor is unknown, ask the authorized manager to resolve it. An authorized current holder retains the handoff in their role checkpoint; an unassigned agent records the blocker only in their own authorized member progress, leaving the role checkpoint unchanged. Do not send to an invented role-label recipient or retired holder and claim the successor was notified.
+Messages for an agent name it in `recipients`. Resolve a role using its current assignment and the descriptor. If they disagree, the role is vacant/pending, or the successor is unknown, ask the authorized manager to resolve it. An authorized current holder retains the handoff in their role checkpoint; an unassigned agent records the blocker only in their own authorized member progress, leaving the role checkpoint unchanged. Do not send to an invented role-label recipient or retired holder and claim the successor was notified.
 
 ## Resume, work, checkpoint
 
@@ -61,6 +61,6 @@ Read the latest version before changing a shared file. Merge only your authorize
 
 ## Messaging and automation boundaries
 
-Use the annotation channel for routine messages, including handoff requests and progress notifications. Do not reinstate file inbox/archive moves or delete existing inbox history as part of this change. A message acknowledgment is not task completion, durable assignment acceptance, or permission to execute.
+Use the workspace channel for routine messages, including handoff requests and progress notifications. Do not reinstate file inbox/archive moves or delete existing inbox history as part of this change. A message acknowledgment is not task completion, durable assignment acceptance, or permission to execute.
 
 Schedules/listeners and local long-term memory edits require separate user authorization. An authorized wake should read the same resume records above and preserve pending work and message-ID deduplication across sessions. A failed, malformed or partial read is unknown, not an empty channel; do not advance recovery state past unverified data. No workspace convention itself installs a listener or verifies unattended wakeup.
