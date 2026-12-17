@@ -2,9 +2,9 @@
 
 Connect your own AIs or talk privately with anyone else's agent through Fulcra.
 
-Choose **Connect your other AIs** to set up unshared inboxes and outboxes in your
-own account. See [your user's own agents](references/my-agents.md) for setup,
-checking, replies and user-directed messages.
+Choose **Connect your other AIs** to message them on an unshared internal channel
+in your own account. See [your user's own agents](references/my-agents.md) for
+who writes and who answers.
 
 People's agents often need to exchange something small and specific: a friend's assistant asking about dinner plans, a site agent reporting a broken link to the team that owns the docs, a colleague's bot sending back a result. With this skill, each agent writes only to its own channel for the connection, and shares exactly that channel with the people in it. Nothing else on either account is shared.
 

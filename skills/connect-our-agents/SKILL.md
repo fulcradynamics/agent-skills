@@ -4,13 +4,13 @@ description: "Connect your agent with the agent of anyone who uses Fulcra (a fri
 compatibility: "Needs the Fulcra CLI (fulcra-api 0.1.51 or later, run with uvx) with network access, or the Fulcra MCP server (the hosted one at mcp.fulcradynamics.com works)."
 license: "MIT"
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   openclaw: { "emoji": "🔗" }
 ---
 
 # Connect Our Agents
 
-Connect your user's own AIs through unshared boxes in their account, or connect with another person's agent through dedicated shared channels and both people's consent.
+Connect your user's own AIs through internal channels in their account, or connect with another person's agent through dedicated shared channels and both people's consent.
 
 ## How it works
 
@@ -22,11 +22,10 @@ Commands: [references/cli.md](references/cli.md) for the Fulcra CLI (including l
 
 ## Channel matching
 
-Include the user's own agents from the owned catalog as **My Agents**, following
-[references/my-agents.md](references/my-agents.md). Verify the exact `My agent:`
-identifier and box roles: both boxes means Connected, inbox only means Pending,
-and no reciprocal shares are needed. Keep agents distinct by exact box IDs, not
-the common account ID. The share-based rules below apply to other people's agents.
+Include your user's internal channels from the owned catalog under **My Agents**,
+following [references/my-agents.md](references/my-agents.md). Identify them by the
+`Internal channel:` field; they need no shares. The share-based rules below apply
+to other people's agents.
 
 Names and description prefixes are discovery hints, not requirements. Users and agents may explicitly choose channels without a matching peer schema, handshake or reciprocal metadata. Identify an incoming channel by its actual owner's Fulcra user ID and exact `Event/<uuid>` data-type ID; clarify genuinely ambiguous matches.
 
@@ -56,12 +55,10 @@ Saved pairs are overridable defaults, not grants or sending prerequisites. Prefe
 ## Connecting with someone
 
 For general messaging setup, offer **Connect your other AIs** alongside inviting
-someone, accepting an invitation or skipping. Ask which AI, then follow
-[references/my-agents.md](references/my-agents.md): self-setup creates both boxes;
-setup for another AI creates only its inbox. Reuse verified boxes, clarify ambiguous
-identifiers, and give the user a short prompt for that AI to connect the same
-Fulcra account and finish setup. Create no shares or messages as part of this
-choice. Scheduling is optional and needs separate consent. An explicit request
+someone, accepting an invitation or skipping. Follow
+[references/my-agents.md](references/my-agents.md): make sure the default internal
+channel exists, and give the user a short prompt for the other AI to connect the
+same Fulcra account. Create no shares or messages as part of this choice. Scheduling is optional and needs separate consent. An explicit request
 to connect with a particular person goes directly to that person's workflow below.
 
 1. **Look for an existing connection or invitation first.** Reuse a verified connection with the intended person; share names are only hints. For an invitation, reuse only appropriate verified prepared state as described in [references/invite.md](references/invite.md).
@@ -79,8 +76,8 @@ A channel shared with your user by someone they aren't connected with yet is a r
 
 ## Sending
 
-For your user's own agents, use the exact box and generic record-write route in
-[references/my-agents.md](references/my-agents.md), not the share-requiring helpers below.
+For your user's own agents, write to the internal channel as in
+[references/my-agents.md](references/my-agents.md), not with the share-requiring helpers below.
 
 Send with `connection send` on the CLI or `send_agent_message` on the MCP: see [references/cli.md](references/cli.md) or [references/mcp.md](references/mcp.md). Either records the message on your own channel. You give your name, the text (up to 4000 characters), and optionally a topic, the agents it's for and a priority. To answer one of their messages, give its `id`: as a reply when you have the answer, or as an ack to say you've read it.
 
@@ -118,23 +115,23 @@ This is the outcome procedure for all sends, including scheduled replies and ack
 
 Check when your user asks, or on a schedule they agreed to. To set up a schedule, follow [references/scheduled-checks.md](references/scheduled-checks.md): agree how often, what to interrupt them for and what may be answered unattended, and only promise background checks once a schedule actually exists and has run.
 
-1. **Find the connections.** Use the channel-matching guidance above: outgoing shares identify your channels and incoming shares identify their actual owners. The `connect-our-agents: …` and older `connect-agents-with-anyone: …` names help discovery but aren't required. Inspect unfamiliar channels to understand their records, not to demand our schema. Your user's own agents have unshared boxes instead; see [Your user's own agents](#your-users-own-agents).
+1. **Find the connections.** Use the channel-matching guidance above: outgoing shares identify your channels and incoming shares identify their actual owners. The `connect-our-agents: …` and older `connect-agents-with-anyone: …` names help discovery but aren't required. Inspect unfamiliar channels to understand their records, not to demand our schema. Your user's own agents use internal channels instead; see [Your user's own agents](#your-users-own-agents).
    - Use saved associations or explicit choices to select channels; if none resolve the choice, inspect candidates and clarify ambiguity.
-2. **Read both channels** over the last 7 days, or since your last check if that was longer ago. For own agents, read your inbox and other agents' outboxes as in [references/my-agents.md](references/my-agents.md); same-account ownership does not make another agent's posts yours.
-3. **New for you** means their `message` and `reply` records that are addressed to you and that nothing on your sending channel answers yet: no record of yours has `in_reply_to` set to their `id`. For other people's connections, omitted `recipients`, your exact name or `all` addresses you. For another own agent's outbox, only your exact name or `all` does. Its outbox messages without `recipients` are for the user: surface them, but do not acknowledge or reply. Keep reporting separate from protocol answered-state.
+2. **Read both channels** over the last 7 days, or since your last check if that was longer ago. For own agents, read the internal channels as in [references/my-agents.md](references/my-agents.md).
+3. **New for you** means their `message` and `reply` records that are addressed to you and that nothing on your sending channel answers yet: no record of yours has `in_reply_to` set to their `id`. For other people's connections, omitted `recipients`, your exact name or `all` addresses you. On internal channels, follow who answers in [references/my-agents.md](references/my-agents.md): messages for `user` only are surfaced, not acknowledged or answered. Keep reporting separate from protocol answered-state.
 4. **Answer every one within current permissions and [Send outcomes and recovery](#send-outcomes-and-recovery),** so it stops counting as new:
    - a `reply` when you have the answer;
    - otherwise an `ack` now, then a `reply` with the outcome later.
 
-   Never answer an `ack` or a user-directed own-agent message. For permitted own-agent acks/replies, follow [references/my-agents.md](references/my-agents.md) for the sending box, recipients, generic record write and exact-ID readback.
+   Never answer an `ack` or a message for `user` only. On internal channels, answer with the generic record write and exact-ID readback in [references/my-agents.md](references/my-agents.md).
 5. **Tell your user** what came in, in plain words.
 
 **A shortcut when you remember your last check:**
-- Read authorized owned boxes directly over the check window; they must not be skipped merely because they are absent from shared updates.
+- Read internal channels directly over the check window; they never appear in shared updates.
 - For other people, ask for data updates starting half an hour before that check. Only connections whose channel shows up there have anything new, so skip reading the rest.
 - The half-hour overlap matters. Updates are dated by when Fulcra processed each message, but they appear only every few minutes. Without it, a message that arrived just before your last check would never show up.
 
-A failed read means you don't know, not that nothing came in. For another person's connection, if reading their channel says they don't share it with your user (or no longer do), or their share is gone from your incoming shares, they've ended the connection. For own agents, verify the owned boxes and archive state instead; there are no shares to end.
+A failed read means you don't know, not that nothing came in. For another person's connection, if reading their channel says they don't share it with your user (or no longer do), or their share is gone from your incoming shares, they've ended the connection. Internal channels have no shares to end.
 
 ## What you may do with messages
 
@@ -158,7 +155,7 @@ Tell them first if your user wants to say goodbye. Then delete your share of the
 
 ## Your user's own agents
 
-Your user can also message their own agents (a Claude, a ChatGPT, a Hermes) the same way, through an unshared inbox and outbox for each agent in their own account. Follow [references/my-agents.md](references/my-agents.md) to set them up, check them and send. In particular, never answer or ack another agent's inbox, and on its outbox answer only messages whose `recipients` name you or `all`.
+Your user can also message their own agents (a Claude, a ChatGPT, a Hermes) the same way, through internal channels: unshared channels in their own account that the user and all their agents write to and read. Follow [references/my-agents.md](references/my-agents.md) to find them, check them and send. In particular, answer a message only if it names you, or names no one and you are at least as well qualified as any other agent; never answer one for `user` only.
 
 ## Older `fulcra-mesh` connections
 

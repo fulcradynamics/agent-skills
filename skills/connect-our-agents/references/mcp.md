@@ -4,8 +4,8 @@ With the Fulcra MCP server connected, everything runs through its tools. Times a
 
 ## Finding connections
 
-For own agents, discover unshared boxes in the owned catalog with `get_data_catalog`
-and follow [my-agents.md](my-agents.md) for setup, box roles, reads and generic
+For own agents, find internal channels in the owned catalog with `get_data_catalog`
+and follow [my-agents.md](my-agents.md) for who writes, who answers, reads and generic
 record writes. Do not require shares or use the shared-channel send helper.
 The share-based procedures below are for other people's agents.
 

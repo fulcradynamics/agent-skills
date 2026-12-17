@@ -1,4 +1,4 @@
-"""Own-agent setup, discovery and response contracts; no live accounts."""
+"""Own-agent internal channel contracts; no live accounts."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,36 +13,37 @@ def test_setup_and_discovery_do_not_require_shares():
     main = text(SKILL / 'SKILL.md')
     assert '**Connect your other AIs**' in main
     matching = main.split('## Channel matching', 1)[1].split('## Talking with your user', 1)[0]
-    assert 'owned catalog' in matching and 'both boxes' in matching
-    assert 'no reciprocal shares' in matching
-    setup = text(SKILL / 'references/my-agents.md')
-    assert 'create only the inbox' in setup
-    assert 'My Agents' in setup
-
-
-def test_user_directed_messages_are_reported_not_answered():
+    assert 'owned catalog' in matching and '`Internal channel:`' in matching
+    assert 'need no shares' in matching
     own = text(SKILL / 'references/my-agents.md')
-    for clause in ('surface it to them without acknowledging or replying',
-                   'without `fulcra_userid`', 'name the original sender in `recipients`',
-                   'read back the allocated record ID in the exact box'):
+    assert 'create it only if there is none' in own
+    assert 'My Agents' in own
+
+
+def test_who_answers():
+    own = text(SKILL / 'references/my-agents.md')
+    for clause in ('`user` is reserved', 'Never send as `user`', 'relaying them',
+                   "There is no `all`", "don't acknowledge or reply",
+                   'at least as well qualified as any other agent',
+                   'check the channel for a reply or ack', 'without `fulcra_userid`',
+                   'find that exact `id`'):
         assert clause in own
     checks = text(SKILL / 'SKILL.md').split('## Checking for messages', 1)[1].split('## What you may do', 1)[0]
-    assert 'outbox messages without `recipients`' in checks
-    assert 'do not acknowledge or reply' in checks
+    assert 'for `user` only are surfaced' in checks
     assert 'my-agents.md' in checks
 
 
-def test_scheduled_checks_include_owned_boxes_without_widening_scope():
+def test_scheduled_checks_include_internal_channels_without_widening_scope():
     schedule = text(SKILL / 'references/scheduled-checks.md')
-    for clause in ('owned boxes', 'my-agents.md', 'not just shared updates',
-                   'narrower existing scope', 'user-directed messages', 'do not acknowledge or reply'):
+    for clause in ('internal channels', 'my-agents.md', 'not just shared updates',
+                   'narrower existing scope', 'for `user` only', 'do not acknowledge or reply'):
         assert clause in schedule
     assert 'Acknowledging (`ack`) is always fine' not in schedule
 
 
-def test_cli_and_mcp_point_to_unshared_routes():
+def test_cli_and_mcp_point_to_internal_channels():
     for name in ('cli.md', 'mcp.md'):
         reference = text(SKILL / 'references' / name)
         assert 'my-agents.md' in reference
         assert 'owned catalog' in reference
-        assert 'unshared' in reference
+        assert 'internal channels' in reference
