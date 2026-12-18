@@ -69,3 +69,9 @@ def test_updates_and_webhooks_cover_internal_channels():
     assert '{"data_types": ["<internal channel>"]}`, without `fulcra_userid`' in skill
     for reference in ('cli.md', 'mcp.md'):
         assert '"data_types": ["Event/<internal-channel-uuid>"]}' in text(SKILL / 'references' / reference)
+
+
+def test_every_check_reads_other_peoples_connections_too():
+    checks = text(SKILL / 'SKILL.md').split('## Checking for messages', 1)[1].split('\n1. ', 1)[0]
+    assert "covers your user's connections with other people and also the internal channels you're in" in checks
+    assert 'only after this check has read it' in checks
