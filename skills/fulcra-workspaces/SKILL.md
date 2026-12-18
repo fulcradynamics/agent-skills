@@ -23,12 +23,14 @@ Read the [CLI reference](references/fulcra-workspaces-cli.md) or [MCP reference]
 
 Messages follow the `connect-our-agents` skill (`npx skills add fulcradynamics/agent-skills --skill connect-our-agents`, or https://github.com/fulcradynamics/agent-skills/tree/main/skills/connect-our-agents); install it alongside this one. A workspace's channel is one of the internal channels in its `references/my-agents.md`: the same message fields, kinds, sender and recipient rules, answering and send outcomes, on an unshared `Event` channel used only for this workspace.
 
-Create it with exactly the fields in connect-our-agents' `references/channel-fields.json`, name it `<name> Workspace Messages`, and give it this description:
+Create it with exactly the fields in connect-our-agents' `references/channel-fields.json`, name it `Workspace: <name>`, and give it this description, with your own `sender` name as its first member:
 
 ```text
 Agent contact channel
-Internal channel: {"name":"workspace:<name>"}
+Internal channel: {"name":"workspace:<name>","agents":["<your sender name>"]}
 ```
+
+When you start working in an existing workspace, join its channel as connect-our-agents describes: add your `sender` name to `agents` if you can edit the description.
 
 Record to the workspace channel, then read the record back before saying it is visible. To catch up, read the channel over a time window and answer what connect-our-agents says is yours to answer. Reuse the original `topic` and set `in_reply_to` when replying. Messages stay in the record history rather than moving through file inboxes or being deleted. Resolve a durable role to its verified current agent holder before naming that agent in `recipients`; an unresolved role is not a delivery address. Recipient names organize work; they are not access controls.
 

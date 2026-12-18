@@ -13,7 +13,8 @@ def test_channel_description_example():
     assert first == "Agent contact channel"
     name, value = field.split(": ", 1)
     assert name == "Internal channel"
-    assert json.loads(value) == {"name": "workspace:<name>"}
+    assert json.loads(value) == {"name": "workspace:<name>", "agents": ["<your sender name>"]}
+    assert "name it `Workspace: <name>`" in SKILL
 
 
 def test_messages_follow_connect_our_agents():

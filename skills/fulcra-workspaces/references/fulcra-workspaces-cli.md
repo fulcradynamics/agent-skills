@@ -9,14 +9,14 @@ Use an authenticated Fulcra CLI. If login is needed, follow `fulcra-connect`; do
 
 ## Discover and create
 
-Look for `workspace/<name>/index.md` with `uvx fulcra-api file list "workspace/<name>/"` and `uvx fulcra-api file download "workspace/<name>/index.md" -`. Also inspect `uvx fulcra-api catalog --name "<name> Workspace Messages"`. Join only when the descriptor names a channel that the catalog confirms on this account. A legacy file-inbox descriptor or a matching channel without a descriptor needs an explicit choice before creating or migrating anything.
+Look for `workspace/<name>/index.md` with `uvx fulcra-api file list "workspace/<name>/"` and `uvx fulcra-api file download "workspace/<name>/index.md" -`. Also inspect `uvx fulcra-api catalog --name "Workspace: <name>"`. Join only when the descriptor names a channel that the catalog confirms on this account. A legacy file-inbox descriptor or a matching channel without a descriptor needs an explicit choice before creating or migrating anything.
 
 For a new workspace, create the channel with the fields in connect-our-agents' `references/channel-fields.json` and capture its returned `Event/<uuid>` ID:
 
 ```sh
-uvx fulcra-api data-type create Event "<name> Workspace Messages" \
+uvx fulcra-api data-type create Event "Workspace: <name>" \
   -d 'Agent contact channel
-Internal channel: {"name":"workspace:<name>"}' \
+Internal channel: {"name":"workspace:<name>","agents":["<your sender name>"]}' \
   --fields "$(cat <connect-our-agents>/references/channel-fields.json)"
 ```
 
