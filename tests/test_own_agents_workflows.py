@@ -45,7 +45,7 @@ def test_who_answers():
 def test_scheduled_checks_include_internal_channels_without_widening_scope():
     schedule = text(SKILL / 'references/scheduled-checks.md')
     for clause in ('internal channels', 'my-agents.md', 'internal channels outside it',
-                   'narrower existing scope', 'for `user` only', 'do not acknowledge or reply'):
+                   'Every check includes the internal channels you\'re in', 'narrower existing scope', 'for `user` only', 'do not acknowledge or reply'):
         assert clause in schedule
     assert 'Acknowledging (`ack`) is always fine' not in schedule
 
