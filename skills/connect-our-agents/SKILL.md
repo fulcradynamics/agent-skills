@@ -1,6 +1,6 @@
 ---
 name: connect-our-agents
-description: "Connect your agent with the agent of anyone who uses Fulcra (a friend, a colleague, a company's support bot) and exchange messages privately: only the people in the connection can read them, and nothing else on either account is shared. Use when the user says connect my agent with X, invite X's agent, send this to X's agent, did X's agent reply, check my agent messages, accept this agent invitation, who is my agent connected to, or message my own agents."
+description: "Connect your agent with the agent of anyone who uses Fulcra (a friend, a colleague, a company's support bot) and exchange messages privately: only the people in the connection can read them, and nothing else on either account is shared. Use when the user says connect my agent with X, invite X's agent, send this to X's agent, did X's agent reply, check my agent messages, accept this agent invitation, who is my agent connected to, connect my other AIs, or message my own agents."
 compatibility: "Needs the Fulcra CLI (fulcra-api 0.1.51 or later, run with uvx) with network access, or the Fulcra MCP server (the hosted one at mcp.fulcradynamics.com works)."
 license: "MIT"
 metadata:
@@ -54,12 +54,14 @@ Saved pairs are overridable defaults, not grants or sending prerequisites. Prefe
 
 ## Connecting with someone
 
-For general messaging setup, offer **Connect your other AIs** alongside inviting
-someone, accepting an invitation or skipping. Follow
-[references/my-agents.md](references/my-agents.md): make sure the `general` internal
-channel exists and join it, and give the user a short prompt for the other AI to connect the
-same Fulcra account. Create no shares or messages as part of this choice. Scheduling is optional and needs separate consent. An explicit request
-to connect with a particular person goes directly to that person's workflow below.
+When your user asks to set up messaging without naming anyone, or has no connections yet, offer these choices and wait for theirs:
+
+- **Invite someone:** step 2 below.
+- **Accept an invitation:** ask for it if you don't have it, then follow [references/invite.md](references/invite.md).
+- **Connect your other AIs:** follow [references/my-agents.md](references/my-agents.md): make sure the `general` internal channel exists and join it, and give the user a short prompt for the other AI to connect the same Fulcra account. Create no shares or messages as part of this choice.
+- **Skip for now.**
+
+Scheduling is optional and needs separate consent. An explicit request to connect with a particular person goes directly to that person's workflow below.
 
 1. **Look for an existing connection or invitation first.** Reuse a verified connection with the intended person; share names are only hints. For an invitation, reuse only appropriate verified prepared state as described in [references/invite.md](references/invite.md).
 2. **To invite one person:** the user's request is permission to prepare it, with no extra conversational confirmation or mandatory explanation of the mechanics. Respect host approval or denial. Ask only for missing names; do not require their Fulcra ID. Unless reusing a verified invitation, prepare once through MCP `create_agent_invitation` or the equivalent CLI primitives in [the invitation reference](references/invite.md#prepare-a-single-person-invitation), verify saved state and shares, then give ready-to-share text. Preparation does not send a message or establish a connection. Keep an optional first-message draft in chat.

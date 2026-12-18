@@ -11,7 +11,10 @@ def text(path):
 
 def test_setup_and_discovery_do_not_require_shares():
     main = text(SKILL / 'SKILL.md')
-    assert '**Connect your other AIs**' in main
+    connecting = main.split('## Connecting with someone', 1)[1].split('\n1. ', 1)[0]
+    choices = ['**Invite someone:**', '**Accept an invitation:**', '**Connect your other AIs:**', '**Skip for now.**']
+    assert [connecting.index(c) for c in choices] == sorted(connecting.index(c) for c in choices)
+    assert 'has no connections yet' in connecting and 'connect my other AIs' in main
     matching = main.split('## Channel matching', 1)[1].split('## Talking with your user', 1)[0]
     assert 'owned catalog' in matching and '`Internal channel:`' in matching
     assert 'need no shares' in matching
