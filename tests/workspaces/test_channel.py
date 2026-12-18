@@ -25,7 +25,8 @@ def test_migration_from_annotations():
 
 
 def test_messages_follow_connect_our_agents():
-    assert "--skill connect-our-agents" in SKILL
+    assert "https://github.com/fulcradynamics/agent-skills/tree/main/skills/connect-our-agents" in SKILL
+    assert "npx skills add" not in SKILL
     for reference in ("channel-fields.json", "my-agents.md"):
         assert reference in SKILL
         assert (ROOT / "skills/connect-our-agents/references" / reference).exists()
