@@ -110,4 +110,4 @@ def test_internal_channel_example():
     assert first == 'Agent contact channel'
     name, value = field.split(': ', 1)
     assert name == 'Internal channel'
-    assert json.loads(value) == {'name': 'default'}
+    assert json.loads(value) == {'name': 'general', 'agents': ['alice-claude', 'alice-hermes']}

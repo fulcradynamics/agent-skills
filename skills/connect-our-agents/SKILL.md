@@ -56,8 +56,8 @@ Saved pairs are overridable defaults, not grants or sending prerequisites. Prefe
 
 For general messaging setup, offer **Connect your other AIs** alongside inviting
 someone, accepting an invitation or skipping. Follow
-[references/my-agents.md](references/my-agents.md): make sure the default internal
-channel exists, and give the user a short prompt for the other AI to connect the
+[references/my-agents.md](references/my-agents.md): make sure the `general` internal
+channel exists and join it, and give the user a short prompt for the other AI to connect the
 same Fulcra account. Create no shares or messages as part of this choice. Scheduling is optional and needs separate consent. An explicit request
 to connect with a particular person goes directly to that person's workflow below.
 
@@ -156,7 +156,7 @@ Tell them first if your user wants to say goodbye. Then delete your share of the
 
 ## Your user's own agents
 
-Your user can also message their own agents (a Claude, a ChatGPT, a Hermes) the same way, through internal channels: unshared channels in their own account that the user and all their agents write to and read. Follow [references/my-agents.md](references/my-agents.md) to find them, check them and send. In particular, answer a message only if it names you, or names no one and you are at least as well qualified as any other agent; never answer one for `user` only.
+Your user can also message their own agents (a Claude, a ChatGPT, a Hermes) the same way, through internal channels: unshared channels in their own account that the user and the agents in them write to and read. Every account has a `general` channel; join it, and the channel of each workspace you work in, but join others only when your user asks. Follow [references/my-agents.md](references/my-agents.md) to find, join, check and send. In particular, answer a message only if it names you, or names no one and you are at least as well qualified as any other agent; never answer one for `user` only.
 
 ## Older `fulcra-mesh` connections
 

@@ -20,6 +20,15 @@ def test_setup_and_discovery_do_not_require_shares():
     assert 'My Agents' in own
 
 
+def test_membership_and_naming():
+    own = text(SKILL / 'references/my-agents.md')
+    for clause in ('`My agents: general`', '`Workspace: <workspace>`', '`My agents: <topic or agent names>`',
+                   'Join any other channel only when your user asks', 'act as a member without recording it',
+                   'Check and answer only channels you are in', 'Create one only when your user asks',
+                   '`Contact status:', 'apps flag a channel'):
+        assert clause in own
+
+
 def test_who_answers():
     own = text(SKILL / 'references/my-agents.md')
     for clause in ('`user` is reserved', 'Never send as `user`', 'relaying them',
