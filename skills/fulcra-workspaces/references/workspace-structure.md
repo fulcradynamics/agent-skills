@@ -1,10 +1,10 @@
 # Workspace structure and continuity
 
-Annotation messages and project files serve different purposes. Messages request or report work; files preserve the state a user or successor needs to inspect and resume it. A workspace remains useful with one agent and no listener.
+Channel messages and project files serve different purposes. Messages request or report work; files preserve the state a user or successor needs to inspect and resume it. A workspace remains useful with one agent and no listener.
 
 ## Preserve the project record
 
-Paths below are relative to `workspace/<name>/`. Keep existing records; replacing file-inbox messaging does not authorize deleting or migrating them. Use Markdown concept files with OKF YAML frontmatter including `type`; use relative links in directory indexes. Keep indexes and logs focused on structure and meaningful milestones, not every annotation or polling run. See the [Fulcra file-store/OKF guidance](../../fulcra-get-started/references/fulcra-cli.md#fulcra-file-store--open-knowledge-format-okf).
+Paths below are relative to `workspace/<name>/`. Keep existing records; replacing file-inbox messaging does not authorize deleting or migrating them. Use Markdown concept files with OKF YAML frontmatter including `type`; use relative links in directory indexes. Keep indexes and logs focused on structure and meaningful milestones, not every message or polling run. See the [Fulcra file-store/OKF guidance](../../fulcra-get-started/references/fulcra-cli.md#fulcra-file-store--open-knowledge-format-okf).
 
 | Path | Purpose | Who maintains it |
 | --- | --- | --- |
@@ -61,6 +61,6 @@ Read the latest version before changing a shared file. Merge only your authorize
 
 ## Messaging and automation boundaries
 
-Use the annotation channel for routine messages, including handoff requests and progress notifications. Do not reinstate file inbox/archive moves or delete existing inbox history as part of this change. A message acknowledgment is not task completion, durable assignment acceptance, or permission to execute.
+Use the workspace message channel for routine messages, including handoff requests and progress notifications. Do not reinstate file inbox/archive moves or delete existing inbox history as part of this change. A message acknowledgment is not task completion, durable assignment acceptance, or permission to execute.
 
 Schedules/listeners and local long-term memory edits require separate user authorization. An authorized wake should read the same resume records above and preserve pending work and message-ID deduplication across sessions. A failed, malformed or partial read is unknown, not an empty channel; do not advance recovery state past unverified data. No workspace convention itself installs a listener or verifies unattended wakeup.
