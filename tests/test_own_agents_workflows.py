@@ -25,14 +25,16 @@ def test_membership_and_naming():
     for clause in ('`My agents: general`', '`Workspace: <workspace>`', '`My agents: <topic or agent names>`',
                    'Join any other channel only when your user asks', 'act as a member without recording it',
                    'Check and answer only channels you are in', 'Create one only when your user asks',
-                   '`Contact status:', 'apps flag a channel'):
+                   '`Contact status:', 'apps flag a channel',
+                   'Contact label: "My agents: general"', 'still internal because of the field'):
         assert clause in own
 
 
 def test_who_answers():
     own = text(SKILL / 'references/my-agents.md')
     for clause in ('`user` is reserved', 'Never send as `user`', 'relaying them',
-                   "There is no `all`", "don't acknowledge or reply",
+                   'No `recipients`, or `["all"]`:** the two mean the same', "don't acknowledge or reply",
+                   'Answer every message that is yours to answer', "don't apply here",
                    'at least as well qualified as any other agent',
                    'check the channel for a reply or ack', 'without `fulcra_userid`',
                    'find that exact `id`'):

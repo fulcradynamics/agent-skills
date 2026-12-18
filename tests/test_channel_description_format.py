@@ -106,8 +106,9 @@ def test_description_reference_links_resolve():
 def test_internal_channel_example():
     text = (SKILL / 'references/my-agents.md').read_text()
     [example] = re.findall(r'```text\n(.*?)\n```', text, re.S)
-    first, field = example.splitlines()
+    first, label, field = example.splitlines()
     assert first == 'Agent contact channel'
+    assert label == 'Contact label: "My agents: general"'
     name, value = field.split(': ', 1)
     assert name == 'Internal channel'
     assert json.loads(value) == {'name': 'general', 'agents': ['alice-claude', 'alice-hermes']}

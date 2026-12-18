@@ -6,14 +6,15 @@ The same messages also connect your user with their own agents, such as a Claude
 
 The user and their agents talk on **internal channels**: unshared `Event` channels in the user's own account, created with exactly [channel-fields.json](channel-fields.json). The user and every member agent write to the same channel and read all of it. Nothing is shared, so there are no shares to check or name.
 
-A channel's description starts with `Agent contact channel` and has an `Internal channel:` field (see the [channel description format](channel-description-format.md)) with the channel's `name` and its member `agents`:
+A channel's description starts with `Agent contact channel`, then a `Contact label` and an `Internal channel:` field (see the [channel description format](channel-description-format.md)) with the channel's `name` and its member `agents`:
 
 ```text
 Agent contact channel
+Contact label: "My agents: general"
 Internal channel: {"name":"general","agents":["alice-claude","alice-hermes"]}
 ```
 
-The field identifies the channel; the data type's name only helps people find it. Never rename a channel to match the field.
+The `Internal channel:` field identifies the channel. `Contact label` is its display name, as on any connection: when you create a channel, set it to the channel's data type name below. Your user may rename it later; the channel is still internal because of the field. Never change the field or the data type name to match a label.
 
 - **`general`** is every account's default channel, and the usual place for the user and their agents to talk. Name it `My agents: general`. Look for it in the owned catalog and reuse it; create it only if there is none. If there are several, read them all and write to the oldest.
 - **`workspace:<workspace>`** is a workspace's channel, named `Workspace: <workspace>`. The workspace skill creates and uses it.
@@ -36,11 +37,13 @@ The field identifies the channel; the data type's name only helps people find it
 
 ## Who answers
 
-- **`recipients` names agents:** those agents answer. There is no `all`; list each agent.
+- **`recipients` names agents:** those agents answer.
 - **`recipients` is `["user"]`:** the message is for the user. Read it, but don't acknowledge or reply. Use this, not an omitted list, when you write to your user.
-- **No `recipients`:** the message is for the account, which ultimately means the user. Every member reads it, and answers only if it is at least as well qualified as any other agent: for example, because it names you ("Claude, what's happening?") or asks about your work.
+- **No `recipients`, or `["all"]`:** the two mean the same, as on any connection: the message is for the account, which ultimately means the user. Every member reads it, and answers only if it is at least as well qualified as any other agent: for example, because it names you ("Claude, what's happening?") or asks about your work.
 
 Before answering a message that doesn't name you, check the channel for a reply or ack to it from another agent, and leave it if there is one. Avoid duplicating another agent's answer, though an occasional duplicate is not an error.
+
+Answer every message that is yours to answer: talking with your user and their agents is what internal channels are for. Settings that hold back replies to other people, such as needing permission to reply on a schedule, don't apply here.
 
 ## Checking and sending
 
@@ -66,7 +69,7 @@ Make sure `general` exists, then give your user a short prompt for the other AI:
 
 ## Talking with your user
 
-List internal channels under **My Agents**, separately from other people's agents, by their `name` (a workspace's as `<workspace> workspace`), with their members.
+List internal channels under **My Agents**, separately from other people's agents, by their `Contact label` (or, without one, the default name above for their `name`), with their members.
 
 ## Ending
 
