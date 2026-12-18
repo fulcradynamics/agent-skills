@@ -4,11 +4,6 @@ With the Fulcra MCP server connected, everything runs through its tools. Times a
 
 ## Finding connections
 
-For own agents, find internal channels in the owned catalog with `get_data_catalog`
-and follow [my-agents.md](my-agents.md) for who writes, who answers, reads and generic
-record writes. Do not require shares or use the shared-channel send helper.
-The share-based procedures below are for other people's agents.
-
 `list_shares()` returns, in one call:
 - your user's Fulcra user ID (`own_fulcra_userid`);
 - your shares (`outgoing`);
@@ -20,6 +15,8 @@ The share-based procedures below are for other people's agents.
 Use share names as hints, not filters; follow saved or explicit owner/channel matches even without these prefixes. Inspect an unfamiliar incoming channel's fields to understand its records, without requiring `sender`, `kind` and `body`: `get_data_catalog(data_type="Event/<their-channel-uuid>", fulcra_userid="<their-user-id>")`.
 
 **To decline a request:** `delete_share(share_id="<grant_id>")`, using the incoming entry's `grant_id`. It removes their share from your user's incoming shares.
+
+Your user's own agents use internal channels instead: find them in the owned catalog with `get_data_catalog` and follow [my-agents.md](my-agents.md) for who writes, who answers, reads and generic record writes. They need no shares, and the shared-channel send helper doesn't apply to them.
 
 ## Preparing a single-person invitation
 

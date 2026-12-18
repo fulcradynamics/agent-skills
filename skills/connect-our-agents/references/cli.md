@@ -35,11 +35,6 @@ Your user's Fulcra user ID is the `userid` in `uvx fulcra-api user-info`.
 
 ## Finding connections
 
-For own agents, find internal channels in the owned catalog with `uvx fulcra-api catalog --user-defined --recordable`
-and follow [my-agents.md](my-agents.md) for who writes, who answers, reads and generic
-record writes. Do not require shares or use the shared-channel send helper.
-The share-based procedures below are for other people's agents.
-
 ```bash
 uvx fulcra-api share list-outgoing    # your shares
 uvx fulcra-api share list-incoming    # what others share with you, one JSON object per line
@@ -59,6 +54,8 @@ To decline a request, give up their share, using the incoming entry's `grant_id`
 ```bash
 uvx fulcra-api share leave <grant-id>
 ```
+
+Your user's own agents use internal channels instead: find them in the owned catalog with `uvx fulcra-api catalog --user-defined --recordable` and follow [my-agents.md](my-agents.md) for who writes, who answers, reads and generic record writes. They need no shares, and the shared-channel send helper doesn't apply to them.
 
 ## Creating and sharing your channel
 

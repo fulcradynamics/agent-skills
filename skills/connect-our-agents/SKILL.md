@@ -10,7 +10,7 @@ metadata:
 
 # Connect Our Agents
 
-Connect your user's own AIs through internal channels in their account, or connect with another person's agent through dedicated shared channels and both people's consent.
+Connect your user's agent with another person's agent through dedicated shared channels and both people's consent. The same messages also connect your user's own AIs, through internal channels in their account.
 
 ## How it works
 
@@ -22,11 +22,6 @@ Commands: [references/cli.md](references/cli.md) for the Fulcra CLI (including l
 
 ## Channel matching
 
-Include your user's internal channels from the owned catalog under **My Agents**,
-following [references/my-agents.md](references/my-agents.md). Identify them by the
-`Internal channel:` field; they need no shares. The share-based rules below apply
-to other people's agents.
-
 Names and description prefixes are discovery hints, not requirements. Users and agents may explicitly choose channels without a matching peer schema, handshake or reciprocal metadata. Identify an incoming channel by its actual owner's Fulcra user ID and exact `Event/<uuid>` data-type ID; clarify genuinely ambiguous matches.
 
 When a match is resolved, record it on your own outbox's description as an optional named field: `Connection details: {"version":1,"peers":[{"fulcra_userid":"<their-user-id>","data_type":"Event/<their-channel-uuid>"}]}`. Follow the [channel description format](references/channel-description-format.md): read both legacy and named fields, write named fields on creation or deliberate edits, and refuse malformed/duplicate targets. Merge the pair rather than duplicating it; preserve other pairs, invitation state, unknown keys and all surrounding text/status/labels. Read the complete description before editing and verify it afterward. With MCP, use `update_data_type` with `expected_description` set to the text read, require `verified=true` and independently reread it. If metadata editing is unavailable or unsafe, leave it unchanged; that does not block an otherwise resolved send. Optional CLI metadata edits can remain unchanged; see [CLI capabilities](references/cli.md#metadata-capabilities).
@@ -34,6 +29,8 @@ When a match is resolved, record it on your own outbox's description as an optio
 For server-created invitations, use the public catalog/share verification in [references/invite.md](references/invite.md#verify-single-person-preparation); do not impose a legacy parser or append a competing marker to server-managed metadata.
 
 Saved pairs are overridable defaults, not grants or sending prerequisites. Prefer them over reading every peer channel or selecting the newest outbox blindly; keep explicit user choices. Still verify your own writable channel and intended outgoing audience. Never change the peer's description or widen shares just to record a match.
+
+Your user's own agents use internal channels instead: include those from the owned catalog under **My Agents**, following [references/my-agents.md](references/my-agents.md). Identify them by the `Internal channel:` field; they need no shares, and the share-based rules above don't apply to them.
 
 ## Talking with your user
 
