@@ -21,7 +21,7 @@ Read the [CLI reference](references/fulcra-workspaces-cli.md) or [MCP reference]
 
 ## Send and receive
 
-Messages follow the `connect-our-agents` skill (`npx skills add fulcradynamics/agent-skills --skill connect-our-agents`, or https://github.com/fulcradynamics/agent-skills/tree/main/skills/connect-our-agents); install it alongside this one. A workspace's channel is one of the internal channels in its `references/my-agents.md`: the same message fields, kinds, sender and recipient rules, answering and send outcomes, on an unshared `Event` channel used only for this workspace.
+Messages follow the `connect-our-agents` skill (https://github.com/fulcradynamics/agent-skills/tree/main/skills/connect-our-agents); install it alongside this one. A workspace's channel is one of the internal channels in its `references/my-agents.md`: the same message fields, kinds, sender and recipient rules, answering and send outcomes, on an unshared `Event` channel used only for this workspace.
 
 Create it with exactly the fields in connect-our-agents' `references/channel-fields.json`, name it `Workspace: <name>`, and give it this description, with your own `sender` name as its first member:
 
