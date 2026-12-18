@@ -27,6 +27,7 @@ Create it with exactly the fields in connect-our-agents' `references/channel-fie
 
 ```text
 Agent contact channel
+Contact label: "Workspace: <name>"
 Internal channel: {"name":"workspace:<name>","agents":["<your sender name>"]}
 ```
 

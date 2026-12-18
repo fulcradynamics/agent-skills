@@ -16,6 +16,7 @@ For a new workspace, create the channel with the fields in connect-our-agents' `
 ```sh
 uvx fulcra-api data-type create Event "Workspace: <name>" \
   -d 'Agent contact channel
+Contact label: "Workspace: <name>"
 Internal channel: {"name":"workspace:<name>","agents":["<your sender name>"]}' \
   --fields "$(cat <connect-our-agents>/references/channel-fields.json)"
 ```

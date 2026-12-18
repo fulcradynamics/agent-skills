@@ -9,8 +9,9 @@ SKILL = (ROOT / "skills/fulcra-workspaces/SKILL.md").read_text()
 
 def test_channel_description_example():
     [example] = re.findall(r"```text\n(.*?)\n```", SKILL, re.S)
-    first, field = example.splitlines()
+    first, label, field = example.splitlines()
     assert first == "Agent contact channel"
+    assert label == 'Contact label: "Workspace: <name>"'
     name, value = field.split(": ", 1)
     assert name == "Internal channel"
     assert json.loads(value) == {"name": "workspace:<name>", "agents": ["<your sender name>"]}
