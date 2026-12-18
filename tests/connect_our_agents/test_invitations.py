@@ -22,6 +22,13 @@ class InvitationInstructions(unittest.TestCase):
         self.assertIn("acceptance/direct connection", section)
         self.assertIn('version: "1.2.2"', self.main)
 
+    def test_connection_setup_offers_scheduled_checks(self):
+        section = self.main.split("## Connecting with someone", 1)[1].split("## When someone", 1)[0]
+        for term in ("Offer scheduled checks", "invitation preparation", "acceptance/direct setup",
+                     "same response", "every hour", "without waiting for the peer",
+                     "prior scheduling choice", "separate consent", "references/scheduled-checks.md"):
+            self.assertIn(term, section)
+
     def test_creation_contract_and_reuse(self):
         for term in ("inviter_name", "recipient_name", "recipient_userid", "shared_with", "identifier", "own_userid", "status", "prepared"):
             self.assertIn(term, self.invite)
