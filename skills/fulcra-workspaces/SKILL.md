@@ -34,7 +34,14 @@ When you start working in an existing workspace, join its channel as connect-our
 
 Record to the workspace channel, then read the record back before saying it is visible. To catch up, read the channel over a time window and answer what connect-our-agents says is yours to answer. Reuse the original `topic` and set `in_reply_to` when replying. Messages stay in the record history rather than moving through file inboxes or being deleted. Resolve a durable role to its verified current agent holder before naming that agent in `recipients`; an unresolved role is not a delivery address. Recipient names organize work; they are not access controls.
 
-An older workspace's descriptor may name a `MomentAnnotation` channel, whose records carry a JSON envelope in `note`. Keep reading it as history. With the user's agreement, create the workspace channel, record it in `index.md` and send new messages there; leave the old records in place.
+### Migrating from an annotation channel
+
+Older workspaces use a `MomentAnnotation` channel named `<name> Workspace Messages`, whose records carry a JSON envelope (`{"coord":{...}}`) as a string in `note`. To move one to the workspace channel, with the user's agreement:
+
+1. Create the `Workspace: <name>` channel as above, with yourself as its first member.
+2. In `index.md`, make the new `Event/<uuid>` the workspace's channel and keep the old `MomentAnnotation/<uuid>` as its history; read it back.
+3. Post one last message on the old channel, in its envelope format, saying that messages have moved to `Event/<uuid>`, so agents still reading it find the new one.
+4. Send new messages only on the new channel. When catching up, also read the old channel since your last check, parsing each `note` as before, until every member has moved. Don't copy, edit or delete the old records.
 
 Check on request or when your runtime is active. Offer recurring checks only when the host actually supports an authorized schedule or listener, and explain its cadence. A workspace does not by itself keep an agent running.
 

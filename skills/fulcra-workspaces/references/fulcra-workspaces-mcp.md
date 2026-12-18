@@ -12,7 +12,7 @@ For a new workspace, call `create_data_type(base_type="event", name="Workspace: 
 
 Send with `record_data` and read with `get_records` as connect-our-agents' `references/my-agents.md` describes, then find the exact `id` before reporting a message visible. A failed read is unknown, not an empty channel.
 
-A legacy `MomentAnnotation` channel stores each message as a JSON envelope string in `note`; parse it to read the history.
+A legacy `MomentAnnotation` channel stores each message as a JSON envelope string in `note`; parse it to read the history. When migrating, post the move notice there with `record_data(data_type="MomentAnnotation/<uuid>", note='{"coord":{...}}')` and read it back.
 
 ## Files and listening
 

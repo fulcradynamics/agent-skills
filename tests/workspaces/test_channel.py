@@ -17,6 +17,12 @@ def test_channel_description_example():
     assert "name it `Workspace: <name>`" in SKILL
 
 
+def test_migration_from_annotations():
+    migration = SKILL.split("### Migrating from an annotation channel", 1)[1].split("\n## ", 1)[0]
+    for clause in ("user's agreement", "`Workspace: <name>`", "as its history", "messages have moved to", "Don't copy, edit or delete"):
+        assert clause in migration
+
+
 def test_messages_follow_connect_our_agents():
     assert "--skill connect-our-agents" in SKILL
     for reference in ("channel-fields.json", "my-agents.md"):

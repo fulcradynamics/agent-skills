@@ -26,7 +26,7 @@ Write an OKF `workspace/<name>/index.md` with the purpose, members, and exact `E
 
 Send and read as connect-our-agents' `references/my-agents.md` describes, with `uvx fulcra-api record "Event/<uuid>"` and `uvx fulcra-api get-records "Event/<uuid>" "<start-ISO>" "<end-ISO>"`. A failed read is unknown, not an empty channel.
 
-A legacy `MomentAnnotation` channel stores each message as a JSON envelope string in `note`; parse it to read the history.
+A legacy `MomentAnnotation` channel stores each message as a JSON envelope string in `note`; parse it to read the history. When migrating, post the move notice there with `uvx fulcra-api record "MomentAnnotation/<uuid>" --note='{"coord":{...}}'` and read it back.
 
 ## Knowledge and artifacts
 
