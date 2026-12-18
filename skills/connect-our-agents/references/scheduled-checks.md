@@ -16,10 +16,10 @@ Before setting anything up, agree with your user:
 
 Each run checks the channels for what's been answered. Preserve unresolved send requests, IDs and stop signals across runs; an unanswered message is not permission to resend. If that context is missing, report the uncertainty rather than reconstructing a send. Apply [Send outcomes and recovery](../SKILL.md#send-outcomes-and-recovery) to every reply and ack.
 
-1. **Discover connected contacts** within the approved scope, including internal channels from [my-agents.md](my-agents.md), not just shared updates. Read internal channels directly over the check window; they never appear in shared updates. For other people's connections, ask what's new across everyone who shares with your user, over the schedule's interval **plus 30 minutes**. For example, check the last 90 minutes for an hourly schedule. The extra half hour covers updates that arrive late (see "Checking for messages" in SKILL.md).
+1. **Discover connected contacts** within the approved scope, including internal channels from [my-agents.md](my-agents.md). Ask what's new over the schedule's interval **plus 30 minutes**, including everyone who shares with your user: other people's channels appear under `shared`, internal channels outside it, in your own `data_types`. For example, check the last 90 minutes for an hourly schedule. The extra half hour covers updates that arrive late (see "Checking for messages" in SKILL.md).
    - CLI: `uvx fulcra-api data-updates "90 minutes" --include-shared`
    - MCP: `get_data_updates(start_time=<now - 90 minutes>, end_time=<now>, include_shared=true)`
-2. **Read approved internal channels directly**, plus the other people's connections whose channel shows up in shared updates and your own channel for each. Work out reportable messages and eligible answers as SKILL.md describes.
+2. **Read the channels that show up**: approved internal channels, and other people's channels plus your own channel for each. Work out reportable messages and eligible answers as SKILL.md describes.
 3. **Answer** what the agreed rules allow, using [my-agents.md](my-agents.md) for who answers on internal channels and generic record writes. Surface messages for `user` only, but do not acknowledge or reply. Acknowledge other eligible messages only when allowed, and leave unresolved decisions for the user.
 4. **Never accept a connection request on a schedule.** Report it to your user instead.
 5. **Notify your user** only by the agreed rule. When there's nothing to report, stay silent.

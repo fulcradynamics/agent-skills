@@ -69,7 +69,11 @@ Read your own channel the same way, without `fulcra_userid`. Each record carries
 
 If reading their channel says they don't share it with your user (or no longer do), they've ended the connection.
 
-If you know when you last checked, `get_data_updates(start_time=<half an hour before your last check>, end_time=<now>, include_shared=true)` covers everyone who shares with your user in one call. The half-hour overlap is explained under "Checking for messages" in SKILL.md. A connection has something new when its channel's ID shows up under that person's entry in `shared`, with a count. It checks up to 20 people per call. Anyone listed in `peers_skipped` needs a call of their own, with `fulcra_userid`.
+If you know when you last checked, `get_data_updates(start_time=<half an hour before your last check>, end_time=<now>, include_shared=true)` covers everyone who shares with your user in one call. The half-hour overlap is explained under "Checking for messages" in SKILL.md. A connection has something new when its channel's ID shows up under that person's entry in `shared`, with a count. Your internal channels show up in the top-level `data_types`, outside `shared`. It checks up to 20 people per call. Anyone listed in `peers_skipped` needs a call of their own, with `fulcra_userid`.
+
+## Webhooks
+
+`create_webhook(url="https://<endpoint>", event="record.write", arguments={"data_types": ["Event/<their-channel-uuid>"], "fulcra_userid": "<their-user-id>"})` for another person's channel, or `arguments={"data_types": ["Event/<internal-channel-uuid>"]}` for an internal channel. Save the returned secret to verify deliveries; `list_webhooks` never shows it. `delete_webhook` stops one.
 
 ## Sharing a file
 

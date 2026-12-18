@@ -188,7 +188,18 @@ If you know when you last checked, see which connections have anything new befor
 uvx fulcra-api data-updates "<half an hour before last check, ISO>" "<now-ISO>" --include-shared
 ```
 
-This checks everyone who shares with your user in one command. Each person with anything new appears under `shared`, keyed by their user ID, and their channel is listed in `data_types` with a count. If the CLI says `--include-shared` doesn't exist, it's an old cached copy: run it as `uvx fulcra-api@latest`.
+This checks everyone who shares with your user in one command. Each person with anything new appears under `shared`, keyed by their user ID, and their channel is listed in `data_types` with a count. Your internal channels are listed in the top-level `data_types`, outside `shared`. If the CLI says `--include-shared` doesn't exist, it's an old cached copy: run it as `uvx fulcra-api@latest`.
+
+## Webhooks
+
+```bash
+uvx fulcra-api webhook create --url https://<endpoint> --event record.write \
+  --arguments '{"data_types": ["Event/<their-channel-uuid>"], "fulcra_userid": "<their-user-id>"}'
+uvx fulcra-api webhook create --url https://<endpoint> --event record.write \
+  --arguments '{"data_types": ["Event/<internal-channel-uuid>"]}'
+```
+
+Save the printed secret to verify deliveries; `webhook list` never shows it. `webhook delete <subscription-id>` stops one.
 
 ## Sharing a file
 

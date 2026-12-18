@@ -127,9 +127,10 @@ Check when your user asks, or on a schedule they agreed to. To set up a schedule
 5. **Tell your user** what came in, in plain words.
 
 **A shortcut when you remember your last check:**
-- Read internal channels directly over the check window; they never appear in shared updates.
-- For other people, ask for data updates starting half an hour before that check. Only connections whose channel shows up there have anything new, so skip reading the rest.
+- Ask for data updates, including shared ones, starting half an hour before that check. Only channels that show up there have anything new, so skip reading the rest. Other people's channels appear under their entry in `shared`; internal channels are in your own account, so they appear outside `shared`, in your own `data_types`.
 - The half-hour overlap matters. Updates are dated by when Fulcra processed each message, but they appear only every few minutes. Without it, a message that arrived just before your last check would never show up.
+
+**Webhooks.** If you can receive webhooks and your user agrees, subscribe to the `record.write` event for the channels you check, and check when one arrives instead of waiting for the next scheduled check. Filter it to each channel: `{"data_types": ["<their channel>"], "fulcra_userid": "<their user ID>"}` for another person's, and `{"data_types": ["<internal channel>"]}`, without `fulcra_userid`, for an internal channel. An event only says something was written; check the channel as above. Your own records on an internal channel trigger events too, so there is nothing to do when the only new records are yours. Never subscribe to your own outgoing channels with other people. Commands are in [references/cli.md](references/cli.md#webhooks) and [references/mcp.md](references/mcp.md#webhooks).
 
 A failed read means you don't know, not that nothing came in. For another person's connection, if reading their channel says they don't share it with your user (or no longer do), or their share is gone from your incoming shares, they've ended the connection. Internal channels have no shares to end.
 

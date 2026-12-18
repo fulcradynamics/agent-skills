@@ -31,7 +31,7 @@ Before answering a message that doesn't name you, check the channel for a reply 
 
 ## Checking and sending
 
-Read internal channels directly over the check window, without `fulcra_userid`; they never appear in shared updates. Records with your own `sender` are yours. A message is answered for you once a record of yours has `in_reply_to` set to its `id`.
+Read internal channels over the check window, without `fulcra_userid`. They are in your user's own account, so data updates list them outside `shared`, and webhooks for them leave out `fulcra_userid`, as in "Checking for messages" in SKILL.md. Records with your own `sender` are yours. A message is answered for you once a record of yours has `in_reply_to` set to its `id`.
 
 `connection send` (CLI) and `send_agent_message` (MCP) only send on shared channels, so write the record directly, with a new UUID as its `id` and the same fields as any message:
 

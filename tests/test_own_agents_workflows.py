@@ -35,7 +35,7 @@ def test_who_answers():
 
 def test_scheduled_checks_include_internal_channels_without_widening_scope():
     schedule = text(SKILL / 'references/scheduled-checks.md')
-    for clause in ('internal channels', 'my-agents.md', 'not just shared updates',
+    for clause in ('internal channels', 'my-agents.md', 'internal channels outside it',
                    'narrower existing scope', 'for `user` only', 'do not acknowledge or reply'):
         assert clause in schedule
     assert 'Acknowledging (`ack`) is always fine' not in schedule
@@ -47,3 +47,11 @@ def test_cli_and_mcp_point_to_internal_channels():
         assert 'my-agents.md' in reference
         assert 'owned catalog' in reference
         assert 'internal channels' in reference
+
+
+def test_updates_and_webhooks_cover_internal_channels():
+    skill = text(SKILL / 'SKILL.md')
+    assert 'internal channels are in your own account, so they appear outside `shared`' in skill
+    assert '{"data_types": ["<internal channel>"]}`, without `fulcra_userid`' in skill
+    for reference in ('cli.md', 'mcp.md'):
+        assert '"data_types": ["Event/<internal-channel-uuid>"]}' in text(SKILL / 'references' / reference)
