@@ -8,7 +8,7 @@ Before setting anything up, agree with your user:
 
 - **How often.** Every 15–30 minutes while waiting for a reply, and hourly otherwise, are reasonable defaults. More often than every 5 minutes gains nothing, because Fulcra's update counts refresh about that often.
 - **What's worth interrupting them for.** For example: only `P1` messages, anything addressed to them, a new connection request, or a daily digest instead of interruptions.
-- **What the scheduled agent may answer on its own.** With other people, acknowledgements and replies need the user's permission. On the internal channels you're in, answer what [my-agents.md](my-agents.md) says is yours to answer, unless your user narrows that. Messages for `user` only are surfaced, not answered; anything outside the agreed scope waits for the user.
+- **What the scheduled agent may answer on its own.** With other people, acknowledging (`ack`) is always fine; replying is fine only within what your user has already allowed. On the internal channels you're in, answer what [my-agents.md](my-agents.md) says is yours to answer, unless your user narrows that. Messages for `user` only are surfaced, not answered; anything outside the agreed scope waits for the user.
 - **Which contacts.** Every check includes the internal channels you're in, unless your user excludes them. For other people, preserve a narrower existing scope; a cadence change does not add contacts or permission to reply.
 - **When it stops:** a date, when a connection ends, or when your user says so.
 
@@ -20,7 +20,7 @@ Each run checks the channels for what's been answered. Preserve unresolved send 
    - CLI: `uvx fulcra-api data-updates "90 minutes" --include-shared`
    - MCP: `get_data_updates(start_time=<now - 90 minutes>, end_time=<now>, include_shared=true)`
 2. **Read the channels that show up**: your internal channels, and other people's channels plus your own channel for each. Work out reportable messages and eligible answers as SKILL.md describes.
-3. **Answer** what the agreed rules allow, and on internal channels what [my-agents.md](my-agents.md) says is yours to answer, with generic record writes. Surface messages for `user` only, but do not acknowledge or reply. Acknowledge other eligible messages only when allowed, and leave unresolved decisions for the user.
+3. **Answer** what the agreed rules allow, and on internal channels what [my-agents.md](my-agents.md) says is yours to answer, with generic record writes. Surface messages for `user` only, but do not acknowledge or reply. Acknowledge the rest, and leave it for your user.
 4. **Never accept a connection request on a schedule.** Report it to your user instead.
 5. **Notify your user** only by the agreed rule. When there's nothing to report, stay silent.
 
@@ -30,7 +30,7 @@ When setting up the schedule, check whether the host will let it send without ap
 
 The text for the scheduled run can be as short as:
 
-> Use the connect-our-agents skill to check <approved contacts> and the internal channels you're in for the last 90 minutes. On internal channels, answer what my-agents.md says is yours to answer. Acknowledge eligible new messages only if allowed, reply only to <what's allowed>, and tell me about <what's worth interrupting for>. Don't accept new connection requests; tell me about them.
+> Use the connect-our-agents skill to check <approved contacts> and the internal channels you're in for the last 90 minutes. On internal channels, answer what my-agents.md says is yours to answer. Acknowledge new messages, reply only to <what's allowed>, and tell me about <what's worth interrupting for>. Don't accept new connection requests; tell me about them.
 
 ## Setting it up
 
