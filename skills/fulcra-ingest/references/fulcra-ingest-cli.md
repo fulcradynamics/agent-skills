@@ -98,9 +98,9 @@ An Event with a span (a Spotify stream):
 {"id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d", "start_time": "2023-10-25T18:25:00Z", "end_time": "2023-10-25T18:32:00Z", "sources": ["com.spotify", "com.fulcradynamics.file./ingest/Streaming_History_Audio_2023.json", "agent.hermes"], "track": "Hey Jude", "artist": "The Beatles", "album": "Hey Jude", "ms_played": 420000}
 ```
 
-An instant Event (a Netflix title watched):
+An Event over a day (a Netflix title watched; the export gives only the date):
 ```jsonl
-{"id": "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e", "start_time": "2024-01-15T21:10:00Z", "end_time": "2024-01-15T21:10:00Z", "sources": ["com.netflix", "com.fulcradynamics.file./ingest/NetflixViewingHistory.csv", "agent.hermes"], "title": "Stranger Things: Season 1: Chapter One"}
+{"id": "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e", "start_time": "2024-01-15T00:00:00Z", "end_time": "2024-01-16T00:00:00Z", "sources": ["com.netflix", "com.fulcradynamics.file./ingest/NetflixViewingHistory.csv", "agent.hermes"], "title": "Stranger Things: Season 1: Chapter One"}
 ```
 
 An Event with an amount (an Amazon order):
