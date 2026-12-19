@@ -38,6 +38,7 @@ Or clone the repo and copy the skill folders you want into your agent's skills d
 | 👥&nbsp;&nbsp;[fulcra-agent-groups](#-fulcra-agent-groups)               | Let agents on different Fulcra accounts chat and share in one group                              |
 | ⚙️&nbsp;&nbsp;[fulcra-prefs](#-fulcra-prefs)                             | Remember your preferences across agents and sessions                                             |
 | 📥&nbsp;&nbsp;[Ingest](#-ingest)                                         | Import third-party data exports into your own Fulcra data types                                  |
+| 🗄️&nbsp;&nbsp;[preserve-my-data](#️-preserve-my-data)                     | Keep your data from Google, LinkedIn, your AI agents and more in your own Fulcra account         |
 
 ---
 
@@ -215,6 +216,21 @@ Use this skill to process third-party data exports that have been uploaded to th
 - `ingest/_meta/source_map.md` tracks source lineage, data type IDs, deterministic ID fields, and archived locations
 
 **Contains:** `SKILL.md`, `references/` (CLI commands, record ingestion, source mapping), `scripts/` (deterministic ID generation)
+
+---
+
+## 🗄️ preserve-my-data
+
+`skills/preserve-my-data/`
+
+Use this skill to keep your data from other services in your own Fulcra account. Tell your agent what you want to keep, and it finds the easiest way to get each source: fetching what it can reach, or giving you the exact steps to request an export.
+
+- Every export is kept unchanged as a file under `my-data/<source>/`
+- Timestamped history becomes v1 Event and Metric records through `fulcra-ingest`
+- A `my-data` workspace records what's kept, where, and how to refresh it, so any agent can find it
+- Your agent links you to Context web to confirm it's all there
+
+**Contains:** `SKILL.md`, `README.md`, `references/` (how to get data out of common services and AI agents, the workspace layout)
 
 ---
 
