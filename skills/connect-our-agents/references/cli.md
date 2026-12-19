@@ -55,6 +55,8 @@ To decline a request, give up their share, using the incoming entry's `grant_id`
 uvx fulcra-api share leave <grant-id>
 ```
 
+Your user's own agents use internal channels instead: find them in the owned catalog with `uvx fulcra-api catalog --user-defined --recordable` and follow [my-agents.md](my-agents.md) for who writes, who answers, reads and generic record writes. They need no shares, and the shared-channel send helper doesn't apply to them.
+
 ## Creating and sharing your channel
 
 These primitives support ordinary known-ID connections, acceptance and single-person invitation preparation. Select the preparation path before writes; do not switch paths or create again after denied or uncertain creation.
@@ -183,7 +185,18 @@ If you know when you last checked, see which connections have anything new befor
 uvx fulcra-api data-updates "<half an hour before last check, ISO>" "<now-ISO>" --include-shared
 ```
 
-This checks everyone who shares with your user in one command. Each person with anything new appears under `shared`, keyed by their user ID, and their channel is listed in `data_types` with a count. If the CLI says `--include-shared` doesn't exist, it's an old cached copy: run it as `uvx fulcra-api@latest`.
+This checks everyone who shares with your user in one command. Each person with anything new appears under `shared`, keyed by their user ID, and their channel is listed in `data_types` with a count. Your internal channels are listed in the top-level `data_types`, outside `shared`. If the CLI says `--include-shared` doesn't exist, it's an old cached copy: run it as `uvx fulcra-api@latest`.
+
+## Webhooks
+
+```bash
+uvx fulcra-api webhook create --url https://<endpoint> --event record.write \
+  --arguments '{"data_types": ["Event/<their-channel-uuid>"], "fulcra_userid": "<their-user-id>"}'
+uvx fulcra-api webhook create --url https://<endpoint> --event record.write \
+  --arguments '{"data_types": ["Event/<internal-channel-uuid>"]}'
+```
+
+Save the printed secret to verify deliveries; `webhook list` never shows it. `webhook delete <subscription-id>` stops one.
 
 ## Sharing a file
 

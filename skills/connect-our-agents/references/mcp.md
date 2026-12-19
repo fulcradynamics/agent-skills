@@ -16,6 +16,8 @@ Use share names as hints, not filters; follow saved or explicit owner/channel ma
 
 **To decline a request:** `delete_share(share_id="<grant_id>")`, using the incoming entry's `grant_id`. It removes their share from your user's incoming shares.
 
+Your user's own agents use internal channels instead: find them in the owned catalog with `get_data_catalog` and follow [my-agents.md](my-agents.md) for who writes, who answers, reads and generic record writes. They need no shares, and the shared-channel send helper doesn't apply to them.
+
 ## Preparing a single-person invitation
 
 Use `create_agent_invitation(inviter_name=<user's name>, recipient_name=<recipient's name>, recipient_userid=<optional exact supplied ID>)`, omitting `recipient_userid` when unknown. Reuse a verified appropriate invitation instead of creating another. Follow [preparation and verification](invite.md): the server manages channel creation, metadata and code; errors may follow partial writes, so reconcile read-only without automatic retries or generic creation fallback. Present verified ready-to-share text, not a sent message or a completed connection.
@@ -64,7 +66,11 @@ Read your own channel the same way, without `fulcra_userid`. Each record carries
 
 If reading their channel says they don't share it with your user (or no longer do), they've ended the connection.
 
-If you know when you last checked, `get_data_updates(start_time=<half an hour before your last check>, end_time=<now>, include_shared=true)` covers everyone who shares with your user in one call. The half-hour overlap is explained under "Checking for messages" in SKILL.md. A connection has something new when its channel's ID shows up under that person's entry in `shared`, with a count. It checks up to 20 people per call. Anyone listed in `peers_skipped` needs a call of their own, with `fulcra_userid`.
+If you know when you last checked, `get_data_updates(start_time=<half an hour before your last check>, end_time=<now>, include_shared=true)` covers everyone who shares with your user in one call. The half-hour overlap is explained under "Checking for messages" in SKILL.md. A connection has something new when its channel's ID shows up under that person's entry in `shared`, with a count. Your internal channels show up in the top-level `data_types`, outside `shared`. It checks up to 20 people per call. Anyone listed in `peers_skipped` needs a call of their own, with `fulcra_userid`.
+
+## Webhooks
+
+`create_webhook(url="https://<endpoint>", event="record.write", arguments={"data_types": ["Event/<their-channel-uuid>"], "fulcra_userid": "<their-user-id>"})` for another person's channel, or `arguments={"data_types": ["Event/<internal-channel-uuid>"]}` for an internal channel. Save the returned secret to verify deliveries; `list_webhooks` never shows it. `delete_webhook` stops one.
 
 ## Sharing a file
 
