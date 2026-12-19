@@ -1,11 +1,11 @@
-"""Write realistic fake Google Takeout and LinkedIn exports for testing preserve-my-data.
+"""Write realistic fake Google Takeout, LinkedIn and ChatGPT exports for testing preserve-my-data.
 
     python3 tests/preserve_my_data/make_exports.py <out-dir>
 
 Formats follow what the services export: Takeout's JSON activity files and Chrome
-history, and LinkedIn's CSVs (including the notes LinkedIn puts above the header
-of Connections.csv). The data is made up and the same on every run; the expected
-record counts are printed as JSON.
+history, LinkedIn's CSVs (including the notes LinkedIn puts above the header of
+Connections.csv), and ChatGPT's conversations.json. The data is made up and the
+same on every run; the expected record counts are printed as JSON.
 """
 
 import csv
@@ -131,6 +131,33 @@ def linkedin():
     return buf.getvalue(), {"linkedin_connections": len(connections), "linkedin_messages": len(messages), "linkedin_shares": len(shares)}
 
 
+def chatgpt():
+    conversations = []
+    for c, t in enumerate(times(25)):
+        mapping, parent, msg_t = {}, None, t.timestamp()
+        root = f"root-{c}"
+        mapping[root] = {"id": root, "message": None, "parent": None, "children": []}
+        parent = root
+        for m in range(4):
+            mid = f"msg-{c}-{m}"
+            role = "user" if m % 2 == 0 else "assistant"
+            mapping[mid] = {"id": mid, "parent": parent, "children": [],
+                            "message": {"id": mid, "author": {"role": role}, "create_time": msg_t,
+                                        "content": {"content_type": "text", "parts": [f"{role} says {phrase(8)}"]}}}
+            mapping[parent]["children"].append(mid)
+            parent, msg_t = mid, msg_t + 30
+        conversations.append({"title": phrase().title(), "create_time": t.timestamp(), "update_time": msg_t,
+                              "mapping": mapping, "current_node": parent, "conversation_id": f"conv-{c:04d}"})
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        write(z, "conversations.json", json.dumps(conversations))
+        write(z, "chat.html", "<html><body>ChatGPT conversations</body></html>")
+        write(z, "user.json", json.dumps({"id": "user-abc", "email": "sam@example.com", "chatgpt_plus_user": False}))
+        write(z, "message_feedback.json", "[]")
+    return buf.getvalue(), {"chatgpt_conversations": len(conversations), "chatgpt_messages": 4 * len(conversations)}
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     out.mkdir(parents=True, exist_ok=True)
@@ -138,4 +165,6 @@ if __name__ == "__main__":
     (out / "takeout-20261219T101500Z-001.zip").write_bytes(google)
     li, li_counts = linkedin()
     (out / "Complete_LinkedInDataExport_12-19-2026.zip").write_bytes(li)
-    print(json.dumps(google_counts | li_counts, indent=2))
+    gpt, gpt_counts = chatgpt()
+    (out / "8f2c41d0e5b7a96f3d1c2e4b5a6978f0d1e2c3b4a5968778695a4b3c2d1e0f9a-2026-12-19-10-15-00.zip").write_bytes(gpt)
+    print(json.dumps(google_counts | li_counts | gpt_counts, indent=2))
