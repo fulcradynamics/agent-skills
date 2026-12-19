@@ -1,87 +1,72 @@
 ---
 name: fulcra-ingest-source-mapping
-description: "Maintains an internal mapping of 3rd-party data sources to their corresponding Fulcra Annotations and archive paths."
+description: "Keeps a registry of third-party data sources, their Fulcra data types and archived files."
 ---
 
 # Fulcra Ingest Source Mapping
 
-To ensure consistency, avoid duplicate schema creation, and track the history of ingested files, agents must maintain an internal state file: `ingest/_meta/source_map.md`.
+Keep one registry file, `ingest/_meta/source_map.md`, so every agent reuses the same data types, builds record IDs the same way, and knows which files were already imported.
 
-This file acts as a centralized registry mapping detected 3rd-party sources (e.g., `com.netflix`) to their Fulcra Annotations and previously processed files.
+## The Source Map
 
-## The Source Map Schema
-
-The `source_map.md` file uses Markdown headings to separate detected sources. Under each heading, the required properties are listed, followed by an `### Archived Locations` section and a flexible `### Notes` section where agents can leave details about parsing quirks, data shapes, or anything else useful.
+One `## <source>` heading per data type, where `<source>` is the service's identifier plus what was exported when a service has several (`com.google.youtube`, `com.google.chrome`). Under each heading, list the properties below, then `### Archived Locations` and `### Notes` for anything the next agent should know (parsing quirks, data shapes).
 
 ```markdown
 # Fulcra Ingest Source Map
 
 ## com.netflix
-**Annotation ID**: `12345678-abcd-efgh-ijkl-9876543210ab`
-**Fulcra Source ID**: `com.fulcradynamics.annotation.12345678-abcd-efgh-ijkl-9876543210ab`
-**Type**: `MomentAnnotation`
-**Original Annotation Name**: `Netflix Export`
-**Deterministic ID Fields**: `["Title", "Date"]`
-**Tagging Strategy**: Extract the genre if available and apply it as a tag. (The specific show title is stored in the note, not as a tag).
+**Data Type ID**: `Event/12345678-abcd-4ef0-9876-9876543210ab`
+**Data Type Name**: `Netflix Viewing History`
+**Fields**: `title`, `profile`
+**Deterministic ID Fields**: `["com.netflix", "Title", "Date"]`
 
 ### Archived Locations
 - `ingest/_meta/archive/artifact/20260625-143000_NetflixViewingHistory.csv`
 
 ### Notes
-- The Netflix CSV uses DD/MM/YYYY format which requires custom parsing.
-- Titles often include the season and episode name.
+- The CSV uses DD/MM/YYYY dates.
+- Titles include the season and episode name.
 
 ## com.spotify
-**Annotation ID**: `abcdef12-3456-7890-abcd-ef1234567890`
-**Fulcra Source ID**: `com.fulcradynamics.annotation.abcdef12-3456-7890-abcd-ef1234567890`
-**Type**: `DurationAnnotation`
-**Original Annotation Name**: `Spotify Export`
-**Deterministic ID Fields**: `["ts", "ms_played", "master_metadata_track_name"]`
-**Tagging Strategy**: Extract the genre if it can be reliably extracted and apply it as a tag. (The specific artist name and song title are stored in the note, not as a tag).
+**Data Type ID**: `Event/abcdef12-3456-4890-abcd-ef1234567890`
+**Data Type Name**: `Spotify Streams`
+**Fields**: `track`, `artist`, `album`, `ms_played`
+**Deterministic ID Fields**: `["com.spotify", "ts", "master_metadata_track_name"]`
 
 ### Archived Locations
-- `ingest/_meta/archive/artifact/20260510-091500_spotify_history.json`
-- `ingest/_meta/archive/artifact/20260626-100000_spotify_history_2.json`
+- `ingest/_meta/archive/artifact/20260510-091500_Streaming_History_Audio_2025.json`
+- `my-data/spotify/20261219_my_spotify_data.zip`
 
 ### Notes
-- `ms_played` needs to be converted to seconds before ingestion.
+- `ts` is the end of playback; start is `ts` minus `ms_played`.
 ```
 
-## Agent Workflow using the Source Map
+Older entries may name an annotation (`**Annotation ID**`, `**Type**: MomentAnnotation`) from before this skill used v1 types. Keep them as they are: they record where that source's earlier imports went.
 
-Whenever the Worker agent processes a new file, it must interact with the source map:
+## Workflow
 
-### 1. Download & Parse
-Use `uvx fulcra-api file download` to attempt to pull `ingest/_meta/source_map.md`. 
-*If the file does not exist (e.g., this is the user's very first ingestion), initialize an empty markdown document with an `# Fulcra Ingest Source Map` header in memory.*
+### 1. Download
+Download `ingest/_meta/source_map.md`. If it doesn't exist yet, start one in memory with the `# Fulcra Ingest Source Map` header.
 
-### 2. Source Identification & Lookup
-Determine the source of the new file (e.g., `com.netflix`). 
-Check if this source exists as a heading (`## com.netflix`) in the `source_map.md`.
+### 2. Look up the source
 
-**If the source exists in the map:**
-- Extract the `annotation.fulcra_source_id` and `annotation.type`.
-- Verify that your newly profiled data shape matches the existing `annotation.type`. If they clash (e.g., the map says `MomentAnnotation` but the new data requires a `NumericAnnotation`), alert the user.
-- Skip querying the `catalog` or creating a new schema. Proceed straight to ingestion using the mapped ID.
-- You can also optionally review the `archived_locations` array to see how previous files from this source were named or formatted.
+**If the source has a v1 entry:**
+- Use its data type ID and deterministic ID fields exactly, so re-imports replace records instead of duplicating them.
+- Check the new export still fits the type. New columns worth keeping: add them with `add-fields`. A clash (e.g. the type is an `Event` but the data is now a measurement): ask the user.
 
-**If the source DOES NOT exist in the map:**
-- Fall back to the standard Idempotency Check (run `uvx fulcra-api catalog` to see if a schema was created manually by the user).
-- If still not found, create the new schema via `uvx fulcra-api data-type create` (always use `--add-to-timeline`).
+**If the source only has an annotation entry, or none:**
+- Check the user's data types (`uvx fulcra-api data-type list`) for one made for this source, e.g. by hand. If there is one, use it.
+- Otherwise create a v1 type as in the CLI reference. Leave the annotation and its records alone; mention them to the user, and re-import that history into the new type only if they ask.
 
-### 3. Update & Upload
-After the records are successfully ingested and the raw file is moved to the archive:
-- Update the `source_map.md` in memory.
-  - If it was a new source, append a new `## <source>` section with the required properties, including the `**Deterministic ID Fields**` (the specific columns/keys you used alongside the source identifier to calculate the UUIDs), the `**Tagging Strategy**` used, and an empty Notes section.
-  - Always append the new archive path as a list item under `### Archived Locations` for that source.
-  - Add any helpful insights about the file format to the `### Notes` section.
+### 3. Update and upload
+After the records are verified and the file is archived:
+- For a new source, add its section with every property above and an empty Notes section.
+- Add the file's archived path under `### Archived Locations`.
+- Add anything useful about the file format to `### Notes`.
+- Download the latest version again before uploading, so you don't overwrite another agent's changes, then upload it with `uvx fulcra-api file upload ./source_map.md ingest/_meta/source_map.md`.
 
-### 4. Data Correction and Re-ingestion
-If the user requests to correct ingested data (e.g., they don't like the tagging scheme, or the source data is mutable and needs an update):
-- Fetch all existing records for the source ID using the Fulcra API.
-- You must prominently warn the user before deleting records, and obtain their explicit confirmation before proceeding.
-- Once confirmed, delete the existing records using the `fulcra-api delete` CLI command (see `fulcra-ingest-record-annotations.md`).
-- Because the API allows ID reuse, you can use the exact same deterministic UUID generation logic as before without causing collisions.
-- Re-ingest the data and update the `source_map.md` in memory.
-- Before overwriting the persisted state file, perform a version check (or ensure you downloaded the latest state) to avoid silently dropping metadata from other runs.
-- Save the Markdown file locally and upload it back to Fulcra using `uvx fulcra-api file upload ./source_map.md ingest/_meta/source_map.md`, overwriting the previous version.
+### 4. Correct and re-ingest
+If the user wants ingested data corrected (a different structure, or the source data changed):
+- Read the existing records for the data type with `get-records`.
+- Tell the user clearly what will be deleted and get their explicit confirmation.
+- Delete the records (see the CLI reference), re-ingest with the same deterministic ID logic, and update the source map as in step 3.

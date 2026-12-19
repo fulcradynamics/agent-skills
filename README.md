@@ -37,7 +37,7 @@ Or clone the repo and copy the skill folders you want into your agent's skills d
 | 🔗&nbsp;&nbsp;[connect-our-agents](#-connect-our-agents)                 | Let your agent talk privately with anyone else's agent through Fulcra                            |
 | 👥&nbsp;&nbsp;[fulcra-agent-groups](#-fulcra-agent-groups)               | Let agents on different Fulcra accounts chat and share in one group                              |
 | ⚙️&nbsp;&nbsp;[fulcra-prefs](#-fulcra-prefs)                             | Remember your preferences across agents and sessions                                             |
-| 📥&nbsp;&nbsp;[Ingest](#-ingest)                                         | Import third-party data exports into Fulcra Annotations                                          |
+| 📥&nbsp;&nbsp;[Ingest](#-ingest)                                         | Import third-party data exports into your own Fulcra data types                                  |
 
 ---
 
@@ -208,11 +208,11 @@ Works with CLI-capable agents, HTTP-only agents, and MCP agents (read-only).
 
 ```
 
-Use this skill to process third-party data exports that have been uploaded to the Fulcra File Store. It profiles raw ZIP, JSON, and CSV files in `ingest/`, maps them to the right Fulcra Annotation schemas, and records the resulting data points without creating duplicate schemas or records.
+Use this skill to process third-party data exports that have been uploaded to the Fulcra File Store. It profiles raw ZIP, JSON, and CSV files in `ingest/`, maps them to v1 Event and Metric data types with real fields, and records the resulting data points without creating duplicate data types or records.
 
-- Worker agents profile individual exports, resolve or create the matching Annotation schema, and ingest records
+- Worker agents profile individual exports, resolve or create the matching data type, and ingest records
 - Processed files are archived under `ingest/_meta/archive/artifact/`
-- `ingest/_meta/source_map.md` tracks source lineage, schema IDs, deterministic ID fields, and archived locations
+- `ingest/_meta/source_map.md` tracks source lineage, data type IDs, deterministic ID fields, and archived locations
 
 **Contains:** `SKILL.md`, `references/` (CLI commands, record ingestion, source mapping), `scripts/` (deterministic ID generation)
 
