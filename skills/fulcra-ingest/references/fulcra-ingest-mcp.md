@@ -11,6 +11,7 @@ Use these tools when you have the Fulcra MCP server but not the CLI. The connect
 ## Records
 
 - `record_data(data_type, record_id=<deterministic UUID>, start_time, end_time, fields={...})` records one record; Metrics also take `value`. Custom field values go in `fields`, not `note`. Re-sending the same `record_id` replaces the record, so retries are safe.
+- Without a code tool to compute deterministic UUIDs, leave `record_id` out. Then, before recording a newer export, read the type's records over its date range with `get_records` and record only rows whose ID fields aren't there yet, and note in the source map that the IDs are server-generated.
 - `get_records(data_type, start_time, end_time)` reads records back; `latest=true` returns the newest.
 - `delete_records(data_type, record_ids=[...])` deletes records, after the user confirms.
 
