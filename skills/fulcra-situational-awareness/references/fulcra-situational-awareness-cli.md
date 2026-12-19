@@ -54,7 +54,7 @@ Read the workspace descriptor for its channel ID, then query recent records:
 
 ```bash
 uv tool run fulcra-api file download "workspace/<workspace_name>/index.md" /tmp/workspace-index.md
-uv tool run fulcra-api get-records "MomentAnnotation/<workspace-channel-uuid>" "<start-ISO>" "<end-ISO>"
+uv tool run fulcra-api get-records "Event/<workspace-channel-uuid>" "<start-ISO>" "<end-ISO>"
 ```
 
-Parse the `note` envelope and follow the send/receive guidance in `fulcra-workspaces`. Use an overlapping read window and message-ID deduplication.
+Follow the send/receive guidance in `fulcra-workspaces`, and use an overlapping read window.

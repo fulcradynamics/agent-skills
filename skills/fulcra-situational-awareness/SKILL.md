@@ -28,7 +28,7 @@ You can use the Fulcra API's `data-updates` command to quickly summarize all rec
   - If new data types have been processed recently (e.g., health, location), you will know fresh data is available if the user asks. Note that `data-updates` rolls custom annotations up under their base type (e.g., `MomentAnnotation`). If you see annotation types listed and need to know which specific custom concepts were updated, you may need to fetch the actual recent annotation records.
 
 ### B. Check Workspace Messages
-For a workspace using `fulcra-workspaces`, read its channel ID from `workspace/<name>/index.md`, then fetch recent `MomentAnnotation` records from that channel. Process messages addressed to you as described in `fulcra-workspaces`. Do not treat a quiet `data-updates` summary as proof that no work is outstanding.
+For a workspace using `fulcra-workspaces`, read its channel ID from `workspace/<name>/index.md`, then fetch recent records from that channel. Process messages addressed to you as described in `fulcra-workspaces`. Do not treat a quiet `data-updates` summary as proof that no work is outstanding.
 
 ## Workflow
 
