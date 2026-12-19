@@ -46,7 +46,7 @@ Uploading with the CLI handles any size. Over MCP, `write_file` takes up to 5 MB
 
 Go through what's in the export and decide, part by part:
 
-- **Records:** timestamped history, one row per thing that happened (videos watched, searches, pages visited, songs played, orders, messages, posts, connections made), becomes records of a v1 `Event` data type, one type per kind of thing. Numbers measured over time become a `Metric`. Follow the `fulcra-ingest` skill, pointing it at the file in `my-data/`; it records the file where it is.
+- **Records:** timestamped history, one row per thing that happened (videos watched, searches, pages visited, songs played, orders, messages, posts, connections made), becomes records of a v1 `Event` data type, one type per kind of thing. Numbers measured over time become a `Metric`. Follow the `fulcra-ingest` skill, pointing it at the file in `my-data/`; it records the file where it is. In the source's entry in `ingest/_meta/source_map.md`, add a note to update `workspace/my-data/knowledge/<source>.md` after each import: a later import may follow only `fulcra-ingest`.
 - **Files:** everything else (documents, photos, mail, contacts, profile details, settings) stays in the export. When a part is something an agent will want to read directly, such as a profile or chat transcripts, you can also save a readable Markdown or CSV copy next to the export.
 
 Often a source is both: the file is the complete copy, and the records make its history searchable and usable by other tools.
