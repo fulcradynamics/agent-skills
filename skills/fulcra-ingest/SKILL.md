@@ -48,6 +48,7 @@ Beyond a straight transfer, you can make the data more useful:
 1. **Triage**
    - Run `uvx fulcra-api file list ingest/`, ignoring `_meta/` and `.md` files, and process any data files found.
    - If the user or another skill names a file elsewhere (e.g. `my-data/google/20261219_takeout.zip`), process that file where it is.
+   - If the user says they uploaded a file and `ingest/` has none, look at the top of the file store (`/`): Context web uploads land there.
 
 2. **Profile and ingest**
    - **Retrieve:** `uvx fulcra-api file download <remote_path> ./<filename>`.
