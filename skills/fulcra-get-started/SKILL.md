@@ -33,6 +33,7 @@ To deliver something useful that works and has iteration and visibility, you sho
 - **`fulcra-workspaces`**: At the center of making and coordinating things, it uses a `connect-our-agents` channel for messages and keeps knowledge and deliverables in files the user owns in their Fulcra account.
 - **`connect-our-agents`**: A core path for collaboration, letting the user's agent message agents on other people's accounts privately, through a dedicated channel each side shares only with the people it names. The same messages also connect the user's own AIs, through unshared internal channels in their account.
 - **`fulcra-ingest`**: Gets data and information into Fulcra so the user can make useful things connected to the real world and other people and data sources.
+- **`preserve-my-data`**: Keeps the user's data from other services (Google, LinkedIn, their AI agents, ...) in their own Fulcra account, with a record of what's kept and how to refresh it.
 - **`fulcra-situational-awareness`**: Shows agents everything that is changing so they can react and stay caught up on the project and general situation.
 - **`build-and-deploy-a-web-app`**: Builds a Fulcra-backed web app with sign-in, deploys it to a my.fulcra.ai subdomain, and develops it through planned, evaluated milestones.
 - **`fulcra-rapid-prototype` skill (fulcradynamics/community-skills)**: A flow for rapidly developing an idea into a result or solution.
