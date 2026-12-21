@@ -6,4 +6,4 @@ Services change what they let you take with you: Google and LinkedIn, for exampl
 
 Each export is kept unchanged as a file. History with timestamps, such as videos watched, songs played or messages sent, is also recorded as data you and your agents can search and build on. A `my-data` workspace records what's kept from each service, where it is, and how to get a newer copy, so any agent you use later can find it. Your agent gives you links to Context web so you can see it's all there.
 
-Uses the `fulcra-ingest` and `fulcra-workspaces` skills. Works with the Fulcra CLI or the Fulcra MCP.
+Uses the `fulcra-ingest`, `fulcra-workspaces` and `connect-our-agents` skills. Works with the Fulcra CLI or the Fulcra MCP.

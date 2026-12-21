@@ -1,7 +1,7 @@
 ---
 name: preserve-my-data
 description: "Use when a user wants to keep their data from other services (Google, LinkedIn, Spotify, their AI agents, ...) in their own Fulcra account. Asks what to keep, gets it in with the least work for the user, records what's kept, and links to it."
-compatibility: "Uses the fulcra-ingest and fulcra-workspaces skills (fulcradynamics/agent-skills); install them alongside this one."
+compatibility: "Uses the fulcra-ingest, fulcra-workspaces and connect-our-agents skills (fulcradynamics/agent-skills); install them alongside this one."
 homepage: "https://github.com/fulcradynamics/agent-skills"
 license: "MIT"
 user-invocable: true
@@ -57,6 +57,7 @@ Keep the record in a `fulcra-workspaces` workspace named `my-data` (`workspace/m
 
 - One knowledge page per source: what's kept, the file paths, the data types with their IDs, date ranges and record counts, how to get a newer copy, and when it was last refreshed.
 - One task per export you're waiting for or refresh that's due.
+- The workspace channel, so the user's other agents can follow along: create it with the workspace and post when a source is added or refreshed.
 
 Read each page back after writing it.
 

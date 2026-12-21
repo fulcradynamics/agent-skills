@@ -14,7 +14,7 @@ The exports themselves live outside the workspace, at `my-data/<source>/`, so th
 | `task/<source>-export.md` | One export being waited for, or a refresh that's due |
 | `log.md` | Dated milestones: a source added or refreshed |
 
-This workspace needs no message channel unless several agents work on it at once. If they do, set one up as `fulcra-workspaces` describes.
+Create the workspace's channel when you create the workspace, as `fulcra-workspaces` describes, so the user's other agents can join it. Post a short message on it when a source is added or refreshed, or an export arrives, naming the source and linking its knowledge page.
 
 ## A source page
 

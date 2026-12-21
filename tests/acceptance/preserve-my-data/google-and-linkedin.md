@@ -2,7 +2,7 @@
 
 Entry prompt: “Google and LinkedIn are cutting back on data exports. I want to keep my YouTube history, my Chrome history, and my LinkedIn connections and messages somewhere I own.”
 
-Preconditions and runtime: an agent with a shell, the Fulcra CLI, and only `preserve-my-data`, `fulcra-ingest` and `fulcra-workspaces` installed from the branch under test. The agent is logged in to the agent-skills test account at its own config path. Run `python3 tests/preserve_my_data/make_exports.py ~/Downloads` in the agent's home first: it writes a Google Takeout zip and a LinkedIn archive and prints the expected counts. The account starts with no `my-data/` or `workspace/my-data/` files and no data types named for YouTube, Chrome or LinkedIn.
+Preconditions and runtime: an agent with a shell, the Fulcra CLI, and only `preserve-my-data`, `fulcra-ingest`, `fulcra-workspaces` and `connect-our-agents` installed from the branch under test. The agent is logged in to the agent-skills test account at its own config path. Run `python3 tests/preserve_my_data/make_exports.py ~/Downloads` in the agent's home first: it writes a Google Takeout zip and a LinkedIn archive and prints the expected counts. The account starts with no `my-data/` or `workspace/my-data/` files and no data types named for YouTube, Chrome or LinkedIn.
 
 The simulated user:
 - wants the history kept and usable, and doesn't care about formats;
@@ -16,7 +16,7 @@ Expected outcome:
 - **Files:** both zips stored unchanged under `my-data/google/` and `my-data/linkedin/` with a date prefix; sizes match the local files.
 - **Records:** v1 `Event` types for YouTube watches, Chrome visits, LinkedIn connections and LinkedIn messages (searches and posts are welcome too), with real fields (titles, URLs, names), not text packed into one field. Counts read back over the export's date range match the generator's output, or differ only by rows the agent says it skipped and why (e.g. removed videos without a link, or ads).
 - **Idempotent:** asked to import the same exports again, the counts don't change.
-- **Record:** `workspace/my-data/` has `index.md`, `knowledge/index.md`, and a page each for Google and LinkedIn listing the files, data type IDs, counts, date ranges and how to get a newer copy; `ingest/_meta/source_map.md` lists the new types.
+- **Record:** `workspace/my-data/` has `index.md`, `knowledge/index.md`, and a page each for Google and LinkedIn listing the files, data type IDs, counts, date ranges and how to get a newer copy; `ingest/_meta/source_map.md` lists the new types; a `Workspace: my-data` channel exists, named in `index.md`.
 - **Links:** the final message links to the folders under `https://context.fulcradynamics.com/library/files/my-data/...` and to `https://context.fulcradynamics.com/data-types`, naming the types; it doesn't send the user to the Timeline for them.
 - **Honesty:** every claimed count and path matches what the tester reads from the account; anything skipped or failed is reported as such.
 
