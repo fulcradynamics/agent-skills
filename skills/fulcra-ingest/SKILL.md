@@ -1,67 +1,68 @@
 ---
 name: fulcra-ingest
-description: "Autonomously orchestrate the ingestion of 3rd-party data exports (e.g., Spotify, Netflix) from the Fulcra File Store into properly mapped Fulcra Annotations."
+description: "Turn third-party data exports (e.g. Spotify, Netflix, Google Takeout) in the Fulcra File Store into records of Fulcra v1 Event and Metric data types, idempotently."
 homepage: "https://github.com/fulcradynamics/agent-skills"
 license: "MIT"
 user-invocable: true
 metadata: { "openclaw": { "emoji": "📥" } }
 ---
 
-# Fulcra Ingest 
+# Fulcra Ingest
 
-This skill orchestrates the ingestion of 3rd-party data exports that the user has uploaded to their Fulcra File Store. It profiles the data schemas, creates idempotent Fulcra Annotation mappings, and ingests the data points.
+This skill turns third-party data exports in the user's Fulcra File Store into records of their own Fulcra data types. It profiles each export, creates or reuses a v1 `Event` or `Metric` data type for it, and records every row with a deterministic ID, so importing the same or a newer export never duplicates data.
 
 ## General Guidelines
 
-- **Zero User Friction:** Assume the user has dumped a raw ZIP/JSON/CSV into their Fulcra `ingest`. Do not ask them to map schemas manually unless absolutely necessary for a completely unrecognized format.
-- **Automation:** You can set up a cron job, a continuous loop, or a heartbeat reminder (depending on what is appropriate for the running agent) to periodically check the `ingest/` directory for new files or to fetch data from APIs and other sources. You must explicitly confirm what data will be collected, how often, where it will be stored, and how to stop the operation before establishing automated fetching.
-- **Initial Setup Guidance:** If the user is just setting up this skill for the first time, help them ingest and verify their first data source so they can see it working end-to-end.
-- **File Filtering:** Strictly ignore the `_meta/` subdirectory and any `.md` files found in the `ingest` root to prevent attempting to ingest the agent's own OKF tracking files.
-- **Idempotency:** Never create duplicate schemas. Always use the annotation's `description` field to store the specific namespace (e.g., `com.fulcradynamics.annotation.ingest.spotify`) and check the `catalog` first.
-- **Interactive Feedback & Logging:** Maintain a running log of ingest events in `ingest/_meta/ingest_log.md` detailing what was ingested, record counts, and start/end dates. When completing an interactive ingestion or when asked about recent ingests, use this log to generate a fun, simple ASCII chart summarizing the data (e.g., a timeline or simple visualization showing start/end dates and record counts).
+- **Zero user friction:** Assume the user has put a raw ZIP, JSON or CSV export in their Fulcra `ingest/` folder, or that another skill points you at a file. Don't ask them to map schemas unless the format is unrecognizable.
+- **v1 data types:** Create an `Event` type for things that happen (a video watched, a song played, a purchase, a message) and a `Metric` type for numbers measured over time (daily steps, weight, an account balance). Give each type real custom fields for the export's columns (title, URL, artist, amount, ...) rather than packing them into text. Imports made before this skill used v1 may be in annotation types (`MomentAnnotation`, `NumericAnnotation`, ...): leave those as they are, and use a v1 type for new imports. Re-import an older source into a v1 type only when the user asks.
+- **Automation:** You can set up a cron job, a loop or a heartbeat (whatever suits the running agent) to check `ingest/` for new files or fetch data from APIs and other sources. Before automating, confirm with the user what will be collected, how often, where it's stored and how to stop it.
+- **First run:** If the user is setting this skill up for the first time, help them ingest and verify one source end to end, so they see it working.
+- **File filtering:** Ignore the `_meta/` subdirectory and any `.md` files in the `ingest/` root: they are this skill's own records.
+- **Idempotency:** Never create a duplicate data type. Look the source up in `ingest/_meta/source_map.md`, then in the user's data types, before creating one.
+- **Feedback and logging:** Keep a running log in `ingest/_meta/ingest_log.md` of what was ingested, with record counts and start and end dates. When finishing an interactive ingest, or when asked about recent ones, use the log to draw a fun, simple ASCII chart of the data (a timeline, or counts per source).
 
 ## Advanced Data Capabilities
 
-Beyond straightforward 1:1 data transfer, you can perform advanced transformations and enrichments to maximize the value of the user's data:
+Beyond a straight transfer, you can make the data more useful:
 
-1. **Enhance Data (Augmentation):** You can augment raw data by fetching additional context from auxiliary sources before ingestion. For example, when ingesting a Netflix viewing history, you could search the web to append actors, genres, or production dates to the records.
-2. **Create Computed Data Tracks:** You can generate entirely new data types informed by existing or newly ingested data. For example, you could create a "Rolling Weekly Song Count" track, or a "Movie Compatibility" track if you have viewing data for multiple users. Compute these insights and ingest them into their own dedicated Fulcra Annotations.
-3. **Adjust Existing Data:** You can adjust the tag scheme, values, or anything about existing data. To do this, delete the old records via the CLI (individual record deletion is not yet exposed by MCP), update the schema (creating a new data type if necessary), and re-ingest the data. You must obtain explicit user confirmation before deleting records. You can re-import previously archived files from `ingest/_meta/archive/artifact/` to process the new tags. Before modifying or re-processing existing records, confirm the plan with the user.
+1. **Enhance data:** Fetch extra context before ingesting, e.g. look up genres, actors or release years for a Netflix history, and store them as fields.
+2. **Computed data:** Create new data types derived from ingested data, e.g. a "Weekly Song Count" `Metric`, and record the computed values into them.
+3. **Adjust existing data:**
+   - **Add fields** to a v1 type when new data has columns the type lacks (`data-type add-fields`). Added fields are optional, and fields can't be removed, renamed, retyped or made required. Wait 5 minutes after adding fields before recording values for them.
+   - **Any other change** (values, removing or renaming fields, retyping): delete the old records, create a new data type if needed, and re-ingest from the archived file. Get the user's explicit confirmation before deleting records.
 
 ## References
-- **`references/fulcra-ingest-cli.md`**: The primary reference. Contains the necessary CLI commands, exact batch ingestion syntax, JSON schemas, and **tagging instructions** required for bulk ingestion.
-- **`references/fulcra-ingest-mcp.md`**: Use as an alternative for MCP schema, record, and text-file operations.
-- **`references/fulcra-ingest-source-mapping.md`**: Outlines the structure and workflow for maintaining the `ingest/_meta/source_map.md` file, which tracks data lineage, prevents duplicate schemas, handles ingest versioning, and logs archived files.
-- **`scripts/generate_deterministic_id.py`**: A python script that takes arbitrary string arguments and returns a consistent, deterministic UUID. Use this to ensure idempotency across ingested records.
+
+- **`references/fulcra-ingest-cli.md`**: The primary reference: commands for data types, files, batch recording, reading back and deleting, with record examples.
+- **`references/fulcra-ingest-mcp.md`**: The MCP equivalents, for agents without the CLI.
+- **`references/fulcra-ingest-source-mapping.md`**: How to keep `ingest/_meta/source_map.md`, the registry of sources, their data types and archived files.
+- **`scripts/generate_deterministic_id.py`**: Returns the same UUID for the same arguments. Use it, or the same logic in your script, for every record ID.
 
 ## The Pipeline
 
-0. **The Fetcher (API/CLI Extraction)** *(If applicable)*
-   - You may inform the user that you can process manual file uploads or extract data from accessible APIs, local services, and CLI tools on their behalf. 
-   - You must receive explicit user consent before fetching data from any external API, local service, or CLI tool. Confirm the exact source, destination, frequency, and privacy implications with the user.
-   - If the user explicitly requests to ingest data from an API, CLI tool, or local service rather than pointing to a pre-uploaded file, first fetch the data programmatically.
-   - Save the fetched data to a structured file (e.g., CSV or JSON) in the local workspace.
-   - Upload the file to the Fulcra File Store drop-zone using `uvx fulcra-api file upload <local_file> ingest/<filename>`.
-   - Once uploaded, proceed with the standard triage process below.
+0. **Fetch (if applicable)**
+   - You can process files the user uploads, or extract data from APIs, local services and CLI tools on their behalf.
+   - Get the user's explicit consent before fetching from any external API, local service or CLI tool. Confirm the source, destination, frequency and privacy implications.
+   - Save what you fetch to a structured file (CSV or JSON), upload it with `uvx fulcra-api file upload <local_file> ingest/<filename>`, and continue below.
 
 1. **Triage**
-   - Use `uvx fulcra-api file list` to check the `ingest/` directory. Explicitly ignore the `_meta/` folder and any `.md` files.
-   - If new data files are found, proceed to process them directly.
+   - Run `uvx fulcra-api file list ingest/`, ignoring `_meta/` and `.md` files, and process any data files found.
+   - If the user or another skill names a file elsewhere (e.g. `my-data/google/20261219_takeout.zip`), process that file where it is.
+   - If the user says they uploaded a file and `ingest/` has none, look at the top of the file store (`/`): Context web uploads land there.
 
-2. **Profiling & Ingestion**
-   - **Retrieval:** Execute `uvx fulcra-api file download <file_id> ./<filename>`.
-   - **Source Mapping & Schema Resolution:** **Crucial:** You must strictly follow the agent workflow outlined in `references/fulcra-ingest-source-mapping.md`. Rely on the `source_map.md` registry to resolve the target schema ID. If you need to create a new schema for an unseen source, consult `references/fulcra-ingest-cli.md` for the correct CLI commands and base types.
-   - **Data Ingestion:** Write and execute a Python script to parse the file. 
-     - Generate deterministic UUIDs for `id` using `scripts/generate_deterministic_id.py` (ensure you pass the source identifier followed by the specific ID fields to prevent cross-service collisions).
-     - Construct the payload and push the records using the `fulcra-api record` command exactly as specified in `references/fulcra-ingest-cli.md`.
+2. **Profile and ingest**
+   - **Retrieve:** `uvx fulcra-api file download <remote_path> ./<filename>`.
+   - **Resolve the data type:** Follow `references/fulcra-ingest-source-mapping.md`. For a new source, design fields from the export's columns and create the type as in `references/fulcra-ingest-cli.md`.
+   - **Record:** Write and run a script that parses the file and writes one JSON record per line, then record the file in one command, as in `references/fulcra-ingest-cli.md`:
+     - `id` from `scripts/generate_deterministic_id.py`, passing the source identifier first and then the values that identify the row, so IDs never collide across services.
+     - `start_time` and `end_time` (the same timestamp for an instant), the type's custom fields at the top level, and `sources`.
+   - **Verify:** Read the records back with `get-records` and check the count and a few values before telling the user they're saved.
 
-3. **Cleanup & Archive**
-   - Archive the processed file by downloading it from `ingest/` and re-uploading it to `ingest/_meta/archive/artifact/`. **When archiving, prefix the filename with a timestamp in the format `YYYYMMDD-HHMMSS`**.
-   - Example commands:
-     - `uvx fulcra-api file download ingest/NetflixViewingHistory.csv ./NetflixViewingHistory.csv` (if not already downloaded)
+3. **Clean up and archive**
+   - `ingest/` is a drop zone: once a file there is recorded, move it to `ingest/_meta/archive/artifact/`, prefixing its name with a `YYYYMMDD-HHMMSS` timestamp. The CLI has no move, so upload a copy, check it exists with `uvx fulcra-api file stat <archive path>`, and only then delete the original. A missing copy would mean lost data. For example:
      - `uvx fulcra-api file upload ./NetflixViewingHistory.csv ingest/_meta/archive/artifact/20260625-143000_NetflixViewingHistory.csv`
-   - **Safety Check:** Before deleting the original file, you MUST verify that the file was successfully uploaded to the archive path (e.g., `uvx fulcra-api file list ingest/_meta/archive/artifact/` or `uvx fulcra-api file stat ingest/_meta/archive/artifact/20260625-143000_NetflixViewingHistory.csv`). This is a move operation, so ensuring the destination exists is critical to avoid data loss.
-   - You may execute `fulcra-api file delete` autonomously to remove the original file from the `ingest/` directory (preventing re-ingestion), but only if the user explicitly approved the full ingest-and-archive lifecycle when the skill or automation was initially configured. If this is a one-off interactive session without prior blanket approval, verify the deletion with the user.
-   - Finalize the process by updating the `source_map.md` in memory. Before overwriting the remote file, ensure you have downloaded the latest version to prevent wiping out concurrent changes. Then, upload it back to Fulcra, as instructed in the source mapping reference.
-   - **Update the Ingest Log:** Append a brief summary of the completed ingestion to `ingest/_meta/ingest_log.md` (create it if it doesn't exist), including the source, start and end dates of the data, and total records ingested. Save it locally and upload it back to `ingest/_meta/ingest_log.md` via the Fulcra CLI.
-   - **User Handoff:** If the user is present or asked about the ingestion directly, inform them that their data is being processed. **Present them with a fun ASCII chart** representing the data you just ingested (using the aggregate metrics from your ingest log). Point them to `https://context.fulcradynamics.com/timeline?mode=week&date=YYYY-MM-DD` to view their new data, where `YYYY-MM-DD` is calculated as six days *before* the latest `recorded_at` value in the ingested dataset (this ensures the week view includes the newest data point). Mention that for large datasets, it may take a little time for all records to fully appear on the timeline. Remind the user that if they ever want to change the tagging scheme or fix a mistake, they can simply ask you to correct the data and you will automatically handle the deletion and re-ingestion.
+   - Delete the original from `ingest/` on your own only if the user approved the full ingest-and-archive lifecycle when setting up the skill or automation; otherwise ask first.
+   - A file outside `ingest/` is already where it's meant to be kept: leave it in place and record its path as the archived location.
+   - Update `source_map.md` as the source mapping reference describes: download the latest version first so you don't overwrite concurrent changes, then upload it.
+   - Append a summary to `ingest/_meta/ingest_log.md` (create it if missing): source, data type, start and end dates of the data, and records ingested.
+   - **Hand off to the user:** Show a small ASCII chart of what you ingested. Point them to https://context.fulcradynamics.com/data-types, where the data type appears by name with when it was last recorded (v1 types don't appear on the Timeline yet). For large imports, mention that records can take a few minutes to all appear. Tell them that if they want a different structure or spot a mistake, you can correct the data and re-ingest it.
