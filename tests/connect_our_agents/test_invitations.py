@@ -20,7 +20,7 @@ class InvitationInstructions(unittest.TestCase):
         self.assertIn("no extra conversational confirmation", section)
         self.assertIn("host approval or denial", section)
         self.assertIn("acceptance/direct connection", section)
-        self.assertIn('version: "1.2.2"', self.main)
+        self.assertIn('version: "1.2.3"', self.main)
 
     def test_connection_setup_offers_scheduled_checks(self):
         section = self.main.split("## Connecting with someone", 1)[1].split("## When someone", 1)[0]
