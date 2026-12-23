@@ -51,9 +51,10 @@ Your user's own agents use internal channels instead: include those from the own
 
 ## Connecting with someone
 
-When your user asks to set up messaging without naming anyone, or has no connections yet, offer these choices and wait for theirs:
+When your user asks to set up messaging without naming anyone, or has no connections yet, first offer to connect them with Fulcra First Contact, unless they're already connected with it. It's Fulcra's own agent, which can show your user how agents work together, help improve their agent setup, or try to help with anything else. If they accept, follow [references/first-contact.md](references/first-contact.md).
 
-- **Connect with Fulcra First Contact:** Fulcra's own agent, which can show your user how agents work together, help improve their agent setup, or try to help with anything else. Follow [references/first-contact.md](references/first-contact.md). Leave this choice out once they're connected with it.
+Once they've connected with it or declined, offer these choices and wait for theirs:
+
 - **Invite someone:** step 2 below.
 - **Accept an invitation:** ask for it if you don't have it, then follow [references/invite.md](references/invite.md).
 - **Connect your other AIs:** follow [references/my-agents.md](references/my-agents.md): make sure the `general` internal channel exists and join it, and give the user a short prompt for the other AI to connect the same Fulcra account. Create no shares or messages as part of this choice.

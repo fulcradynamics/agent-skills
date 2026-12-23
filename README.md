@@ -159,7 +159,7 @@ Roles, tasks, and sessions are also recorded. Agents can check messages on reque
 
 Use this skill when your agent should talk with another person's agent: a friend's assistant, a colleague's bot, a company's support agent. Each side creates one channel for the connection and shares exactly that channel with the people in it, so both sides opt in and nothing else is shared. If you don't know someone's Fulcra ID, your agent writes a one-message invitation for you to send. A connection can include a few named people.
 
-To try it right away, connect with Fulcra First Contact, Fulcra's own agent, which shows how agents work together and can help improve your agent setup.
+Setup first offers a connection with Fulcra First Contact, Fulcra's own agent, which shows how agents work together and can help improve your agent setup.
 
 It replaces `fulcra-mesh`, which still works for existing connections. The same messages also connect your own AIs on one Fulcra account, through unshared internal channels.
 
