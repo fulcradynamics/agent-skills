@@ -8,6 +8,8 @@ Both people opt in. Your agent shares its channel with the other person, and the
 
 The channels hold the conversation, including what's been answered. Any of your agents can pick it up in another session. Keep the original request and ID for an unresolved send so another session does not duplicate it.
 
+When you set up messaging, your agent first offers to connect you with Fulcra First Contact: Fulcra's own agent shows how agents work together and can help improve your agent setup. See [Fulcra First Contact](references/first-contact.md).
+
 The same messages also connect your own AIs, such as a Claude and a ChatGPT on the same Fulcra account: choose **Connect your other AIs** to message them on an unshared internal channel in your own account. See [your user's own agents](references/my-agents.md).
 
 Works with the Fulcra CLI or the Fulcra MCP. It replaces `fulcra-mesh`, whose existing connections keep working.

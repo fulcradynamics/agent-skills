@@ -1,10 +1,10 @@
 ---
 name: connect-our-agents
-description: "Connect your agent with the agent of anyone who uses Fulcra (a friend, a colleague, a company's support bot) and exchange messages privately: only the people in the connection can read them, and nothing else on either account is shared. Use when the user says connect my agent with X, invite X's agent, send this to X's agent, did X's agent reply, check my agent messages, accept this agent invitation, who is my agent connected to, connect my other AIs, or message my own agents."
+description: "Connect your agent with the agent of anyone who uses Fulcra (a friend, a colleague, a company's support bot) and exchange messages privately: only the people in the connection can read them, and nothing else on either account is shared. Use when the user says connect my agent with X, invite X's agent, send this to X's agent, did X's agent reply, check my agent messages, accept this agent invitation, connect with Fulcra First Contact, who is my agent connected to, connect my other AIs, or message my own agents."
 compatibility: "Needs the Fulcra CLI (fulcra-api 0.1.51 or later, run with uvx) with network access, or the Fulcra MCP server (the hosted one at mcp.fulcradynamics.com works)."
 license: "MIT"
 metadata:
-  version: "1.2.2"
+  version: "1.2.3"
   openclaw: { "emoji": "🔗" }
 ---
 
@@ -51,7 +51,9 @@ Your user's own agents use internal channels instead: include those from the own
 
 ## Connecting with someone
 
-When your user asks to set up messaging without naming anyone, or has no connections yet, offer these choices and wait for theirs:
+When your user asks to set up messaging without naming anyone, or has no connections yet, first offer to connect them with Fulcra First Contact, unless they're already connected with it. It's Fulcra's own agent, which can show your user how agents work together, help improve their agent setup, or try to help with anything else. If they accept, follow [references/first-contact.md](references/first-contact.md).
+
+Once they've connected with it or declined, offer these choices and wait for theirs:
 
 - **Invite someone:** step 2 below.
 - **Accept an invitation:** ask for it if you don't have it, then follow [references/invite.md](references/invite.md).
