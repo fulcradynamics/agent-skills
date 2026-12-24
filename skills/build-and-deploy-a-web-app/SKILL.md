@@ -144,7 +144,8 @@ decisions.md, progress.md, outstanding-issues.md and relevant history. Pass cont
 among roles. Load this skill and its harness-control-flow reference. Coordinator
 selects light/focused/full with reason and scoped checks; escalate uncertainty.
 All tiers need real checks/evidence; full and M1 require a separate evaluator
-agent/context. Keep the spec fixed. Use the v1 Event stream for live state and
+agent/context. For full runs, also build in a separate Generator session from a
+written brief, keeping the Coordinator's context small. Keep the spec fixed. Use the v1 Event stream for live state and
 new resource IDs; write workspace/history at closure, including failures/stops.
 Never resume the same product run. Nurse verifies the prior worker stopped with
 actual runtime controls, closes the attempt, then starts a fresh ID within budget.
