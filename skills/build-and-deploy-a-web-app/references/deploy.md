@@ -66,7 +66,8 @@ of the CLI's dependencies supports.
   export VERCEL_ORG_ID=$(jq -r .platform_team_id <<< "$DEPLOY_TOKEN")
   export VERCEL_PROJECT_ID=$(jq -r .platform_project_id <<< "$DEPLOY_TOKEN")
   ENV_FLAGS=()
-  while IFS='=' read -r key value; do
+  while IFS= read -r line; do
+    key=${line%%=*}; value=${line#*=}
     value=${value%\"}; value=${value#\"}
     ENV_FLAGS+=(--build-env "$key=$value" --env "$key=$value")
   done < <(grep -E '^[A-Za-z_][A-Za-z0-9_]*=' .env)
