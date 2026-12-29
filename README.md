@@ -106,11 +106,11 @@ From there you can:
 
 `skills/build-and-deploy-a-web-app/`
 
-Use this skill to build your own web app on Fulcra. Your agent plans the app around what Fulcra offers, starts from an official Svelte or React template with sign-in already working, and deploys it to a my.fulcra.ai subdomain, with no hosting account needed.
+Use this skill to build your own web app on Fulcra. Your agent plans the app around what Fulcra offers, starts from the official SvelteKit template with sign-in already working, and deploys it to a my.fulcra.ai subdomain, with no hosting account needed.
 
 The app grows through small milestones, each generated and then checked against the live app before it counts as done. Plans, decisions, and history live in a Fulcra workspace so work can resume later, and an owner-only dashboard in the app shows each milestone's results.
 
-**Contains:** `SKILL.md`, `references/` (harness control flow, dashboard setup, deploy, workspace layout, and Svelte/React dashboard components)
+**Contains:** `SKILL.md`, `references/` (harness control flow, dashboard setup, deploy, workspace layout, and Svelte dashboard components)
 
 ---
 
