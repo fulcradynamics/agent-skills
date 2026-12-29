@@ -19,23 +19,24 @@ If you have never set up the preference system before, you must create the schem
 
 1. Check if the schema exists:
    ```bash
-   uv tool run fulcra-api catalog --user-only | jq '[.[] | select(.name == "User Preference")]'
+   uvx fulcra-api@latest catalog --user-defined --recordable | jq 'select(.name == "User Preference")'
    ```
+   If it exists, its `"id"` is `MomentAnnotation/<UUID>`.
 2. If it does not exist, create it:
    ```bash
    uv tool run fulcra-api data-type create MomentAnnotation "User Preference" --description "Cross-platform user preferences and facts"
    ```
-   **Capture the returned `"id"`** (e.g., `com.fulcradynamics.annotation.xyz`). You will need this ID for loading and capturing preferences.
+   Then run step 1 again and **keep the `<UUID>` from its `"id"`**. You will need it for loading and capturing preferences.
 
 ## Load Preferences
 
 Run this early in any session where you need context about the user's preferences:
 
-1. Retrieve all recorded preferences using the schema ID:
+1. Retrieve all recorded preferences using the schema's UUID:
    ```bash
-   uv tool run fulcra-api get-records MomentAnnotation "10 years" | jq '[.[] | select(.source_id == "<USER_PREFERENCE_ID>")]'
+   uv tool run fulcra-api get-records MomentAnnotation "10 years" | jq -s '[.[] | select(any(.sources[]?; endswith("<UUID>")))]'
    ```
-2. The output will contain JSON payloads in the `data` field representing individual preference signals.
+2. Each record in the output is one preference signal: the JSON string saved in its note.
 3. Review these signals and **synthesize** them into your working context. If there are conflicting signals for the same "key" (e.g., an older preference vs. a newer correction), always honor the most recent one.
 
 ## Capture Preferences
@@ -52,29 +53,14 @@ Capture creates durable records on the user's Fulcra timeline. Be conservative: 
 
 ### How to Capture (Recording)
 
-When capturing a preference, you must construct a single stringified JSON object for the `data` field that conforms to the `MomentAnnotation` spec. Because the spec expects a single `note` field, you must serialize your entire preference structure into a string and store it inside the `note` property. 
+Save each preference as one `MomentAnnotation` record. The record has a single `note` field, so serialize the whole preference (e.g., `key`, `value`, `scope`, `strength`) into a JSON string and store it there.
 
-The inner serialized string should represent the preference logically (e.g., `key`, `value`, `scope`, `strength`).
-
-Record the preference using the Fulcra Ingest API (injecting the token securely):
+Pipe the record in as JSON, which keeps `note` a string (`--note='{...}'` would be read as an object and rejected):
 
 ```bash
-curl -i -X POST \
-  -H "Authorization: Bearer $(uv tool run fulcra-api auth print-access-token)" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "metadata": {
-      "data_type": "MomentAnnotation",
-      "tags": [],
-      "recorded_at": "<CURRENT_ISO_8601_UTC_TIMESTAMP>",
-      "content_type": "application/json",
-      "source": [
-        "<USER_PREFERENCE_ID>"
-      ]
-    },
-    "data": "{\"note\": \"{\\\"key\\\": \\\"comms.tone.concise\\\", \\\"value\\\": true, \\\"scope\\\": \\\"global\\\", \\\"strength\\\": 1.0}\"}"
-  }' \
-  https://api.fulcradynamics.com/ingest/v1/record
+uv tool run fulcra-api record MomentAnnotation/<UUID> -f - <<'EOF'
+{"note": "{\"key\": \"comms.tone.concise\", \"value\": true, \"scope\": \"global\", \"strength\": 1.0}"}
+EOF
 ```
 
 ## Rules
