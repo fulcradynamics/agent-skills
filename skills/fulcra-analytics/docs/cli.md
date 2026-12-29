@@ -8,10 +8,18 @@ description: Command-line entrypoint for fetching Fulcra data and printing descr
 
 ## Purpose
 
-The CLI lets users run Fulcra Analytics directly from the command line with:
+The CLI lets users run Fulcra Analytics directly from the command line.
+
+The package is not published on PyPI, so install the command from this repository first (if `fulcra-analytics` is then not found, run `uv tool update-shell` and open a new shell):
 
 ```bash
-uv tool run fulcra-analytics ...
+uv tool install "git+https://github.com/fulcradynamics/agent-skills#subdirectory=skills/fulcra-analytics"
+```
+
+Then run:
+
+```bash
+fulcra-analytics ...
 ```
 
 It uses `FulcraClient` for Fulcra CLI/API interactions, `loader` normalization for DataFrame creation, and `statistics` for descriptive summaries.
@@ -23,7 +31,7 @@ It uses `FulcraClient` for Fulcra CLI/API interactions, `loader` normalization f
 Fetch records via `fulcra-api get-records` and print JSON summary statistics:
 
 ```bash
-uv tool run fulcra-analytics records StepCount "1 week" --pretty
+fulcra-analytics records StepCount "1 week" --pretty
 ```
 
 ### `metrics`
@@ -31,7 +39,7 @@ uv tool run fulcra-analytics records StepCount "1 week" --pretty
 Fetch metric time-series data via `fulcra-api metric-time-series` and print JSON summary statistics:
 
 ```bash
-uv tool run fulcra-analytics metrics HeartRate "1 day" --group-by source
+fulcra-analytics metrics HeartRate "1 day" --group-by source
 ```
 
 ### `file`
@@ -39,7 +47,7 @@ uv tool run fulcra-analytics metrics HeartRate "1 day" --group-by source
 Analyze a local JSON, JSONL/NDJSON, or CSV export:
 
 ```bash
-uv tool run fulcra-analytics file export.json --pretty
+fulcra-analytics file export.json --pretty
 ```
 
 ### `catalog`
@@ -47,7 +55,7 @@ uv tool run fulcra-analytics file export.json --pretty
 Print Fulcra catalog JSON:
 
 ```bash
-uv tool run fulcra-analytics catalog --base-types-only --pretty
+fulcra-analytics catalog --base-types-only --pretty
 ```
 
 ### `user-info`
@@ -55,7 +63,7 @@ uv tool run fulcra-analytics catalog --base-types-only --pretty
 Print authenticated Fulcra user info JSON:
 
 ```bash
-uv tool run fulcra-analytics user-info --pretty
+fulcra-analytics user-info --pretty
 ```
 
 ## Output
