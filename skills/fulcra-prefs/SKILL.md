@@ -19,7 +19,7 @@ If you have never set up the preference system before, you must create the schem
 
 1. Check if the schema exists:
    ```bash
-   uv tool run fulcra-api catalog --user-only | jq '[.[] | select(.name == "User Preference")]'
+   uv tool run fulcra-api catalog --user-defined | jq '[.[] | select(.name == "User Preference")]'
    ```
 2. If it does not exist, create it:
    ```bash
