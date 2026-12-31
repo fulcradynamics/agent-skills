@@ -1,6 +1,6 @@
 # Build the agent skills discovery index and publish it at
 # https://fulcradynamics.com/.well-known/agent-skills/index.json (served from the
-# fulcra-docs-prod bucket).
+# fulcra-static-assets-prod bucket).
 name: skills index
 
 on:
@@ -21,7 +21,7 @@ defaults:
     shell: bash
 
 env:
-  BUCKET_OBJECT: gs://fulcra-docs-prod/.well-known/agent-skills/index.json
+  BUCKET_OBJECT: gs://fulcra-static-assets-prod/.well-known/agent-skills/index.json
 
 jobs:
   build:
