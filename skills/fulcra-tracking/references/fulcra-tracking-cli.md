@@ -50,8 +50,9 @@ uv tool run fulcra-api data-type create BooleanAnnotation "Ate Breakfast" --desc
 # Create a numeric annotation
 uv tool run fulcra-api data-type create NumericAnnotation "Water Consumed" --description "Ounces of water drank"
 
-# Create a scale annotation
-uv tool run fulcra-api data-type create ScaleAnnotation "Daily Mood" --description "1-5 scale of mood"
+# Create a scale annotation (takes exactly five labels, lowest first)
+uv tool run fulcra-api data-type create ScaleAnnotation "Daily Mood" --description "1-5 scale of mood" \
+  --scale-label "Very bad" --scale-label "Bad" --scale-label "Okay" --scale-label "Good" --scale-label "Very good"
 ```
 
 The `create` command will output the JSON definition of the new data type. Make sure to capture the returned `"id"` value (e.g., `com.fulcradynamics.annotation.12345`), as you will need it to record data against this schema.
@@ -60,7 +61,7 @@ The `create` command will output the JSON definition of the new data type. Make 
 
 To see a list of all custom schemas you or the user have created:
 ```bash
-uv tool run fulcra-api catalog --user-only
+uv tool run fulcra-api catalog --user-defined --recordable
 ```
 This is useful when discovering if a schema already exists for a requested metric before trying to create a new one.
 
@@ -145,22 +146,22 @@ After deleting the incorrect record, you can prompt the user for the corrected v
 
 ## Fetching Recorded Data
 
-Once data has been recorded against a custom schema, you retrieve it by querying the **Base Type** (e.g., `MomentAnnotation`, `NumericAnnotation`), then filtering the results by your specific schema's `source_id`.
+Once data has been recorded against a custom schema, you retrieve it by querying that schema's ID, `<BASE_TYPE>/<UUID>`, as listed by `catalog --user-defined`.
 
 ```bash
-uv tool run fulcra-api get-records <BASE_TYPE> "<TIME_WINDOW>" | jq '[.[] | select(.source_id == "<SCHEMA_ID>")]'
+uv tool run fulcra-api get-records <BASE_TYPE>/<UUID> "<TIME_WINDOW>"
 ```
 
 ### Fetch Examples
 ```bash
 # Get the last 7 days of "Water Consumed" data (a NumericAnnotation)
-uv tool run fulcra-api get-records NumericAnnotation "7 days" | jq '[.[] | select(.source_id == "com.fulcradynamics.annotation.water_consumed")]'
+uv tool run fulcra-api get-records NumericAnnotation/<UUID> "7 days"
 
 # Get all "Daily Walk" records from the last month (a MomentAnnotation)
-uv tool run fulcra-api get-records MomentAnnotation "1 month" | jq '[.[] | select(.source_id == "com.fulcradynamics.annotation.daily_walk")]'
+uv tool run fulcra-api get-records MomentAnnotation/<UUID> "1 month"
 
 # Get the last 24 hours of Agent Visibility "Tasks Completed" records (a MomentAnnotation)
-uv tool run fulcra-api get-records MomentAnnotation "24 hours" | jq '[.[] | select(.source_id == "com.fulcradynamics.annotation.agent_tasks_completed")]'
+uv tool run fulcra-api get-records MomentAnnotation/<UUID> "24 hours"
 ```
 
-The output will be an array of JSON objects representing each recorded event, containing timestamps and the values associated with the schema (e.g., the numeric value, boolean state, or moment occurrence). You can pipe this output into further `jq` commands for filtering or processing before building the dashboard.
+The output is JSON lines, one object per recorded event, containing timestamps and the values associated with the schema (e.g., the numeric value, boolean state, or moment occurrence). You can pipe this output into further `jq` commands for filtering or processing before building the dashboard.
