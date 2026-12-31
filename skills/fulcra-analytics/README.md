@@ -19,12 +19,13 @@ uv pip install -e '.[dev,viz]'
 fulcra-analytics records StepCount "1 week" --pretty
 ```
 
-You can also run the package entrypoint directly:
+Or, without a checkout, install the command from this repository (the package is not published on PyPI):
 
 ```bash
-uv tool run fulcra-analytics records StepCount "1 week"
-uv tool run fulcra-analytics metrics HeartRate "1 day"
-uv tool run fulcra-analytics file path/to/export.json --pretty
+uv tool install "git+https://github.com/fulcradynamics/agent-skills#subdirectory=skills/fulcra-analytics"
+fulcra-analytics records StepCount "1 week"
+fulcra-analytics metrics HeartRate "1 day"
+fulcra-analytics file path/to/export.json --pretty
 ```
 
 ## Privacy stance
